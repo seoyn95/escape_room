@@ -3,7 +3,8 @@
 // 첫 번째로 누른 카드가 1번 빈칸, 두 번째가 2번 빈칸. 빈칸을 누르면 그 카드가 빠진다.
 import { useState } from 'react';
 import type { TokenId } from '../../../shared/types';
-import { TOKENS } from '../../../shared/vocabulary';
+import type { CandidateView } from '../../../shared/views';
+import { PLACE_ACTION_LABEL, TOKENS } from '../../../shared/vocabulary';
 import { Alert } from '../../components/Alert';
 import { Button } from '../../components/Button';
 import { Card, CardHeader } from '../../components/Card';
@@ -17,6 +18,7 @@ import { WordTile } from './WordTile';
 import styles from './LetterBuilder.module.css';
 
 const CLUE_CHIP: ChipColor[] = ['gray', 'orange', 'green'];
+const PLACE_ACTION_PAIRS = Object.entries(PLACE_ACTION_LABEL);
 
 export function LetterBuilder({ view, send }: ScreenProps<'M1_BUILD'>) {
   const [picked, setPicked] = useState<TokenId[]>([]);
@@ -27,6 +29,14 @@ export function LetterBuilder({ view, send }: ScreenProps<'M1_BUILD'>) {
   };
   const removeAt = (index: number) => setPicked(picked.filter((_, i) => i !== index));
   const canSubmit = picked.length === 2 && view.gateOpen && !pending;
+  const wordGroups = new Map<string, CandidateView[]>();
+  for (const candidate of view.candidates) {
+    const pair = PLACE_ACTION_PAIRS.find(([place, { actionId }]) => candidate.id === place || candidate.id === actionId);
+    const key = pair?.[0] ?? candidate.id;
+    const group = wordGroups.get(key);
+    if (group) group.push(candidate);
+    else wordGroups.set(key, [candidate]);
+  }
 
   return (
     <GameScene bg="letterDesk">
@@ -45,23 +55,27 @@ export function LetterBuilder({ view, send }: ScreenProps<'M1_BUILD'>) {
             </span>
           </span>
         </div>
-        <p className={styles.help}>친구가 말해 주는 단어를 차례대로 골라요. 빈칸을 누르면 카드가 빠져요.</p>
+        <p className={styles.help}>말해주는 단어 두가지를 적절하게 조합해주세요</p>
       </Card>
 
-      <div className={styles.grid} role="group" aria-label="단어 카드">
-        {view.candidates.map((candidate) => {
-          const index = picked.indexOf(candidate.id);
-          return (
-            <WordTile
-              key={candidate.id}
-              token={candidate.id}
-              order={index >= 0 ? index + 1 : null}
-              hintCategory={candidate.category}
-              disabled={index >= 0 || picked.length >= 2}
-              onClick={() => pick(candidate.id)}
-            />
-          );
-        })}
+      <div className={styles.wordGroups} role="group" aria-label="단어 카드">
+        {Array.from(wordGroups, ([key, group]) => (
+          <div key={key} className={styles.wordGroup}>
+            {group.map((candidate) => {
+              const index = picked.indexOf(candidate.id);
+              return (
+                <WordTile
+                  key={candidate.id}
+                  token={candidate.id}
+                  order={index >= 0 ? index + 1 : null}
+                  hintCategory={candidate.category}
+                  disabled={index >= 0 || picked.length >= 2}
+                  onClick={() => pick(candidate.id)}
+                />
+              );
+            })}
+          </div>
+        ))}
       </div>
 
       <div>

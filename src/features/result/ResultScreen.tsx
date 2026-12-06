@@ -21,6 +21,7 @@ interface ResultScreenProps {
 
 export function ResultScreen({ view, room, me }: ResultScreenProps) {
   const success = room.status === 'SUCCESS';
+  const visibleMissions = MISSION_IDS.filter((id) => !(success && id === 'M3' && room.progress.M3 === 'NOT_REACHED'));
   const title = success ? '탈출 성공!' : room.endReason === 'TEACHER' ? '선생님이 활동을 마쳤어요' : '활동 시간이 끝났어요';
   const sub = success
     ? null
@@ -43,7 +44,7 @@ export function ResultScreen({ view, room, me }: ResultScreenProps) {
           <KeyCount keys={room.keys} size={30} />
         </div>
         <div className={styles.row}>
-          {MISSION_IDS.map((id) => (
+          {visibleMissions.map((id) => (
             <Chip key={id} color={STATUS_COLOR[room.progress[id]]}>
               {MISSION_SHORT[id]} {MISSION_STATUS_LABELS[room.progress[id]]}
             </Chip>

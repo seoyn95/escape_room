@@ -1,6 +1,6 @@
 // 교사 요청 본문을 검사해서 정해진 모양(TeacherRequest)으로 바꾼다.
 import type { TeacherRequest } from '../../shared/api.js';
-import { GAME_RULES, GROUP_IDS, ROLES } from '../../shared/constants.js';
+import { ACTIVITY_DURATIONS_SEC, GAME_RULES, GROUP_IDS, ROLES } from '../../shared/constants.js';
 import { GameError } from '../domain/errors.js';
 import { asObject, readInt, readOneOf, readString, REQUEST_ID_PATTERN, SESSION_ID_PATTERN } from './validate.js';
 
@@ -39,11 +39,13 @@ export function parseTeacherRequest(body: unknown): TeacherRequest {
       const f = pick(['title', 'groupCount', 'durationSec', 'requestId']);
       const title = readString(f, 'title', undefined, 40).trim();
       if (title.length === 0) throw new GameError('INVALID_INPUT', '수업 이름을 입력하세요.');
+      const durationSec = ACTIVITY_DURATIONS_SEC.find((seconds) => seconds === f.durationSec);
+      if (durationSec === undefined) throw new GameError('INVALID_INPUT', '활동 시간은 5분부터 10분까지 1분 단위로 선택하세요.');
       return {
         op,
         title,
         groupCount: readInt(f, 'groupCount', GAME_RULES.minGroups, GAME_RULES.maxGroups),
-        durationSec: readInt(f, 'durationSec', GAME_RULES.minDurationSec, GAME_RULES.maxDurationSec),
+        durationSec,
         requestId: requestId(f),
       };
     }

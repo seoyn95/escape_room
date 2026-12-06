@@ -28,7 +28,7 @@ try {
 
   const login = await (await post(teacher, { op: 'login', password: 'teacher1234' })).json();
   if (!login.ok) throw new Error('교사 로그인 실패');
-  const created = await (await post(teacher, { op: 'createSession', title: '확인', groupCount: 1, durationSec: 240, requestId: 'check-0001' }, login.data.token)).json();
+  const created = await (await post(teacher, { op: 'createSession', title: '확인', groupCount: 1, durationSec: 300, requestId: 'check-0001' }, login.data.token)).json();
   if (!created.ok) throw new Error('수업 생성 실패');
   const entry = await (await post(student, { op: 'entry', sessionId: created.data.sessionId }, 'device-token-check-000000')).json();
   if (!entry.ok) throw new Error('입장 정보 실패');

@@ -5,7 +5,8 @@ export const GROUP_IDS = ['g1', 'g2', 'g3', 'g4', 'g5'] as const;
 export const MISSION_IDS = ['M1', 'M2', 'M3'] as const;
 export const OBJECT_IDS = ['clock', 'bag', 'plant', 'chest'] as const;
 export const VERBS = ['RIDE', 'SIT'] as const;
-export const RECORD_IDS = ['A', 'B', 'C'] as const;
+export const RECORD_IDS = ['A', 'B'] as const;
+export const ACTIVITY_DURATIONS_SEC = [300, 360, 420, 480, 540, 600] as const;
 
 export const GAME_RULES = {
   /** PASS 요청이 상대 화면에 떠 있는 시간 */
@@ -16,9 +17,7 @@ export const GAME_RULES = {
   lockCooldownMs: 1_000,
   /** 이 횟수만큼 틀리면 힌트를 열 수 있다 */
   hintAfterWrong: 2,
-  minDurationSec: 180,
-  maxDurationSec: 360,
-  defaultDurationSec: 240,
+  defaultDurationSec: ACTIVITY_DURATIONS_SEC[0],
   minGroups: 1,
   maxGroups: 5,
   defaultGroups: 4,

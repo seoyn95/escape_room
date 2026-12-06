@@ -1,7 +1,7 @@
 // M1 A팀 (Figma 2-01 ~ 2-06, 명세 S-03).
-// 방 화면: 그림 위 조사 지점 4개 + 아래 사물 목록 + 단서 보관함.
+// 방 화면: 그림 위 조사 지점 + 아래 사물 목록 + 단서 보관함.
 // 사물을 누르면 그 사물 그림 화면으로 바뀌고, "방으로 돌아가기"로 돌아온다.
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { ObjectId } from '../../../shared/types';
 import type { ObjectView } from '../../../shared/views';
 import { TOKENS } from '../../../shared/vocabulary';
@@ -22,7 +22,17 @@ import styles from './RoomExplore.module.css';
 
 export function RoomExplore({ view, send }: ScreenProps<'M1_EXPLORE'>) {
   const [viewing, setViewing] = useState<ObjectId | null>(null);
+  const [dismissedGuide, setDismissedGuide] = useState<'explore' | 'allFound' | null>(null);
   const { run, pending, feedback } = useActionRunner(send);
+  const allFound = view.cluesFound === 2;
+  const guide = allFound ? 'allFound' : 'explore';
+  const showGuide = viewing === null && dismissedGuide !== guide;
+
+  useEffect(() => {
+    if (!showGuide) return;
+    const timer = window.setTimeout(() => setDismissedGuide(guide), 3000);
+    return () => window.clearTimeout(timer);
+  }, [guide, showGuide]);
 
   const open = async (id: ObjectId) => {
     if (pending) return;
@@ -37,15 +47,16 @@ export function RoomExplore({ view, send }: ScreenProps<'M1_EXPLORE'>) {
     return <ObjectScene object={object} cluesFound={view.cluesFound} pending={pending} feedback={feedback} onBack={() => setViewing(null)} />;
   }
 
-  const allFound = view.cluesFound === 2;
   return (
     <GameScene bg="room">
       <Hotspots objects={view.objects} onOpen={open} />
       <SceneSpacer min={340} />
-      {allFound ? (
-        <SpeechBubble title="단서 2개를 모두 찾았어요!">B팀 친구에게 두 단어를 중국어로 알려 주세요.</SpeechBubble>
-      ) : (
-        <SpeechBubble title="무엇이 숨어 있을까?">빛나는 물건을 눌러 조사해요. 단서는 2개!</SpeechBubble>
+      {showGuide && (
+        allFound ? (
+          <SpeechBubble title="단서 2개를 모두 찾았어요!">B팀 친구에게 두 단어를 중국어로 알려 주세요.</SpeechBubble>
+        ) : (
+          <SpeechBubble title="무엇이 숨어 있을까?">빛나는 물건을 눌러 조사해요. 단서는 2개!</SpeechBubble>
+        )
       )}
       <div className={styles.list} role="group" aria-label="사물 목록 (그림이 안 보일 때)">
         {view.objects.map((o) => (
@@ -71,9 +82,9 @@ function Hotspots({ objects, onOpen }: { objects: ObjectView[]; onOpen: (id: Obj
   return (
     <div ref={ref} className={styles.layer} role="group" aria-label="방 그림">
       {rect &&
-        objects.map((o, i) => {
+        objects.filter((o) => o.id !== 'chest').map((o, i) => {
           const pos = ROOM_OBJECT_POSITIONS[o.id];
-          const done = o.examined && o.id !== 'chest';
+          const done = o.examined;
           return (
             <button
               key={o.id}

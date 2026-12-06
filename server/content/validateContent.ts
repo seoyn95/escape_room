@@ -1,9 +1,8 @@
 // 문제 데이터 자동 검사 (명세 11.5절). 문제가 있으면 설명 문장 목록을 돌려준다.
-import { GROUP_IDS } from '../../shared/constants.js';
+import { GROUP_IDS, RECORD_IDS } from '../../shared/constants.js';
 import type { GroupId } from '../../shared/types.js';
-import { TOKENS, VEHICLE_IDS, PLACE_ACTION_LABEL } from '../../shared/vocabulary.js';
-import { FIXTURES, type M3RecordFixture } from './fixtures.js';
-import { VERB_FOR_VEHICLE } from './groupContent.js';
+import { M2_VEHICLES, TOKENS, PLACE_ACTION_LABEL } from '../../shared/vocabulary.js';
+import { FIXTURES } from './fixtures.js';
 
 export function validateAllContent(): string[] {
   const problems: string[] = [];
@@ -32,29 +31,25 @@ function validateGroup(groupId: GroupId): string[] {
   if (places.length !== 2 || actions.length !== 2) add('M1 후보는 장소 2개, 할 일 2개여야 합니다');
 
   // ----- M2 -----
-  if (m2.vehicles.length !== 4) add('M2 기록이 4개가 아닙니다');
-  if (new Set(m2.vehicles).size !== 4) add('M2 교통수단이 중복됩니다');
-  if (!VEHICLE_IDS.every((id) => m2.vehicles.includes(id))) add('M2 교통수단 4개가 모두 나오지 않습니다');
-  const rideCount = m2.vehicles.filter((id) => VERB_FOR_VEHICLE[id] === 'RIDE').length;
-  if (rideCount !== 2) add('M2 정답은 骑 2개, 坐 2개여야 합니다');
+  if (m2.vehicles.length !== M2_VEHICLES.length || !M2_VEHICLES.every((id) => m2.vehicles.includes(id))) {
+    add('M2 기록에는 자전거, 버스, 지하철이 하나씩 있어야 합니다');
+  }
 
   // ----- M3 -----
-  if (m3.length !== 3) add('M3 기록이 3개가 아닙니다');
-  if (new Set(m3.map((r) => r.id)).size !== m3.length) add('M3 기록 ID가 중복됩니다');
+  if (m3.length !== RECORD_IDS.length || !RECORD_IDS.every((id) => m3.some((r) => r.id === id))) {
+    add('M3 장부에는 기록 A와 B가 하나씩 있어야 합니다');
+  }
   const correct = m3.filter((r) => r.correct);
   if (correct.length !== 1) {
     add('M3 정답 기록은 정확히 1개여야 합니다');
   } else {
     const answer = correct[0];
     if (answer.weather !== 'very') add('M3 정답 기록의 날씨는 "매우 좋다"여야 합니다');
-    const wrong = m3.filter((r) => !r.correct);
-    const weatherOnly = wrong.filter((r) => differences(r, answer).join() === 'weather');
-    const otherOne = wrong.filter((r) => {
-      const diff = differences(r, answer);
-      return diff.length === 1 && (diff[0] === 'promise' || diff[0] === 'vehicle');
-    });
-    if (weatherOnly.length !== 1) add('M3 오답 중 날씨만 다른 기록이 1개여야 합니다');
-    if (otherOne.length !== 1) add('M3 오답 중 약속 또는 교통수단 한 가지만 다른 기록이 1개여야 합니다');
+    const wrong = m3.find((r) => !r.correct);
+    if (wrong) {
+      const differences = [wrong.weather !== answer.weather, wrong.place !== answer.place || wrong.action !== answer.action, wrong.vehicle !== answer.vehicle];
+      if (differences.filter(Boolean).length !== 1) add('M3 오답은 날씨, 약속, 교통수단 중 한 항목만 달라야 합니다');
+    }
   }
   for (const record of m3) {
     if (PLACE_ACTION_LABEL[record.place].actionId !== record.action) add(`M3 기록 ${record.id}의 장소와 할 일이 짝이 아닙니다`);
@@ -68,12 +63,4 @@ function validateGroup(groupId: GroupId): string[] {
   if (new Set(codes).size !== codes.length) add('모둠 안에서 비밀번호가 중복됩니다');
 
   return problems;
-}
-
-function differences(a: M3RecordFixture, b: M3RecordFixture): string[] {
-  const diff: string[] = [];
-  if (a.weather !== b.weather) diff.push('weather');
-  if (a.place !== b.place || a.action !== b.action) diff.push('promise');
-  if (a.vehicle !== b.vehicle) diff.push('vehicle');
-  return diff;
 }

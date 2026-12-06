@@ -41,7 +41,7 @@ export const WEATHER_LABEL: Record<WeatherLevel, string> = {
   very: '날씨가 매우 좋다',
 };
 
-export const VEHICLE_IDS: VehicleId[] = ['bike', 'ebike', 'bus', 'subway'];
+export const M2_VEHICLES = ['bike', 'bus', 'subway'] as const;
 
 export interface Sentence {
   hanzi: string;

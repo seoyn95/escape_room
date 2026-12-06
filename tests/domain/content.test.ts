@@ -32,21 +32,21 @@ describe('문제 데이터', () => {
     expect(getGroupContent('g2').reviewMoveSentence.hanzi).toBe('我们骑自行车去吧。');
   });
 
-  it('M2 정답 동사는 명세 11.3절 표와 같다', () => {
+  it('M2 정답 동사는 전동 이륜차를 뺀 세 교통수단의 순서와 일치한다', () => {
     const expected = {
-      g1: ['RIDE', 'SIT', 'RIDE', 'SIT'],
-      g2: ['SIT', 'SIT', 'RIDE', 'RIDE'],
-      g3: ['RIDE', 'RIDE', 'SIT', 'SIT'],
-      g4: ['SIT', 'RIDE', 'SIT', 'RIDE'],
-      g5: ['RIDE', 'SIT', 'SIT', 'RIDE'],
+      g1: ['RIDE', 'SIT', 'SIT'],
+      g2: ['SIT', 'SIT', 'RIDE'],
+      g3: ['RIDE', 'SIT', 'SIT'],
+      g4: ['SIT', 'RIDE', 'SIT'],
+      g5: ['RIDE', 'SIT', 'SIT'],
     };
     for (const id of GROUP_IDS) {
       expect(getGroupContent(id).m2Verbs).toEqual(expected[id]);
     }
   });
 
-  it('M3 정답 기록은 명세 11.4절 표와 같다', () => {
-    const expected = { g1: 'B', g2: 'A', g3: 'C', g4: 'A', g5: 'B' };
+  it('M3 정답은 장부 A 또는 B에 있고 3모둠은 B가 정답이다', () => {
+    const expected = { g1: 'B', g2: 'A', g3: 'B', g4: 'A', g5: 'B' };
     for (const id of GROUP_IDS) {
       expect(getGroupContent(id).m3Correct.id).toBe(expected[id]);
     }

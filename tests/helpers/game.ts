@@ -72,7 +72,7 @@ export function solveM1(doc: SessionDoc, now: number): void {
 
 export function solveM2(doc: SessionDoc, now: number): void {
   act(doc, UID_B, { type: 'OPEN_RECORD' }, now);
-  act(doc, UID_A, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'RIDE', 'SIT'] } }, now);
+  act(doc, UID_A, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'SIT'] } }, now);
   act(doc, UID_B, { type: 'SUBMIT_LOCK', pin: '742' }, now);
 }
 

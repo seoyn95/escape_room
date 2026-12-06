@@ -59,8 +59,8 @@ function checkAnswerShape(ctx: ActionContext, answer: PuzzleAnswer): void {
       answer.tokens[0] !== answer.tokens[1];
     ensure(ok, 'INVALID_INPUT', '카드 두 장을 골라 주세요.');
   } else if (answer.kind === 'M2') {
-    const ok = answer.verbs.length === 4 && answer.verbs.every((verb) => VERBS.includes(verb));
-    ensure(ok, 'INVALID_INPUT', '네 칸을 모두 채워 주세요.');
+    const ok = answer.verbs.length === ctx.content.m2Verbs.length && answer.verbs.every((verb) => VERBS.includes(verb));
+    ensure(ok, 'INVALID_INPUT', '세 칸을 모두 채워 주세요.');
   } else {
     ensure(RECORD_IDS.includes(answer.recordId), 'INVALID_INPUT', '기록 하나를 골라 주세요.');
   }

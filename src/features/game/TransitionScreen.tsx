@@ -77,21 +77,16 @@ export function TransitionScreen({ kind, onDone }: { kind: TransitionKind; onDon
           <SceneSpacer />
           <Card center motion="rise">
             <img src={PICTURES.device} alt="교통수단 제어 장치" className={styles.picture} />
-            <CardTitle size="huge">역할 교대!</CardTitle>
             <p className={styles.strong}>
-              이번에는 B팀이 이동 기록을 읽어 주고,
+              B팀은 이동 기록의 교통수단을 순서대로 중국어로 읽어 줘요.
               <br />
-              A팀이 장치를 조작해요.
+              A팀은 들은 교통수단에 맞는 동사를 골라 장치를 작동시켜요.
             </p>
-            <div className={styles.chips}>
-              <Chip color="orange">B팀: 이동 기록 읽기</Chip>
-              <Chip color="green">A팀: 장치 조작</Chip>
-            </div>
           </Card>
           <SceneSpacer />
           <SceneFooter>
             <Button wide onClick={onDone}>
-              확인
+              다음 문제로 넘어가기
             </Button>
           </SceneFooter>
         </GameScene>

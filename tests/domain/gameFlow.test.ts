@@ -195,18 +195,18 @@ describe('MISSION 02', () => {
     const doc = makeStarted();
     solveM1(doc, T0);
     expectGameError(
-      () => act(doc, UID_A, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'RIDE', 'SIT'] } }, T0),
+      () => act(doc, UID_A, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'SIT'] } }, T0),
       'GATE_CLOSED',
     );
   });
 
-  it('D-12 동사가 3개나 5개면 INVALID_INPUT', () => {
+  it('D-12 동사가 2개나 4개면 INVALID_INPUT', () => {
     const doc = makeStarted();
     solveM1(doc, T0);
     act(doc, UID_B, { type: 'OPEN_RECORD' }, T0);
-    expectGameError(() => act(doc, UID_A, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'RIDE'] } }, T0), 'INVALID_INPUT');
+    expectGameError(() => act(doc, UID_A, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT'] } }, T0), 'INVALID_INPUT');
     expectGameError(
-      () => act(doc, UID_A, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'RIDE', 'SIT', 'SIT'] } }, T0),
+      () => act(doc, UID_A, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'RIDE', 'SIT'] } }, T0),
       'INVALID_INPUT',
     );
   });
@@ -215,7 +215,7 @@ describe('MISSION 02', () => {
     const doc = makeStarted();
     solveM1(doc, T0);
     act(doc, UID_B, { type: 'OPEN_RECORD' }, T0);
-    const result = act(doc, UID_A, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'SIT', 'SIT'] } }, T0);
+    const result = act(doc, UID_A, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'RIDE'] } }, T0);
     expect(result.outcome).toBe('WRONG');
     expect(room(doc).phase).toBe('PUZZLE');
   });
@@ -226,7 +226,7 @@ describe('MISSION 02', () => {
     expectGameError(() => act(doc, UID_A, { type: 'OPEN_RECORD' }, T0), 'WRONG_ROLE');
     act(doc, UID_B, { type: 'OPEN_RECORD' }, T0);
     expectGameError(
-      () => act(doc, UID_B, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'RIDE', 'SIT'] } }, T0),
+      () => act(doc, UID_B, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'SIT'] } }, T0),
       'WRONG_ROLE',
     );
   });

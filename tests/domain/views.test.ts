@@ -66,7 +66,7 @@ describe('M2 정보 공개', () => {
       expect(JSON.stringify(a)).not.toContain(vehicle);
     }
     const b = buildRoleView(doc.rooms.g1!, 'B', content);
-    expect(b).toMatchObject({ screen: 'M2_RECORD', opened: true, vehicles: ['bike', 'subway', 'ebike', 'bus'] });
+    expect(b).toMatchObject({ screen: 'M2_RECORD', opened: true, vehicles: ['bike', 'subway', 'bus'] });
   });
 
   it('기록을 펼치기 전에는 B에게도 목록을 보내지 않는다', () => {
@@ -79,7 +79,7 @@ describe('M2 정보 공개', () => {
     const doc = makeStarted();
     solveM1(doc, T0);
     act(doc, UID_B, { type: 'OPEN_RECORD' }, T0);
-    act(doc, UID_A, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'RIDE', 'SIT'] } }, T0);
+    act(doc, UID_A, { type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'SIT'] } }, T0);
     expect(buildRoleView(doc.rooms.g1!, 'A', content)).toMatchObject({ screen: 'RELAY', code: '742' });
     const b = buildRoleView(doc.rooms.g1!, 'B', content);
     expect(b.screen).toBe('LOCK');
@@ -100,14 +100,14 @@ describe('M3 정보 공개', () => {
     expect(a).not.toContain('624');
   });
 
-  it('B는 장부 세 기록을 같은 모양으로 받는다 (정답 표시 없음)', () => {
+  it('B는 장부의 A, B 기록을 같은 모양으로 받는다 (정답 표시 없음)', () => {
     const doc = makeStarted();
     passByStudents(doc, T0);
     solveM2(doc, T0 + 1000);
     const b = buildRoleView(doc.rooms.g1!, 'B', content);
     expect(b.screen).toBe('M3_LEDGER');
     if (b.screen !== 'M3_LEDGER') return;
-    expect(b.records).toHaveLength(3);
+    expect(b.records.map((r) => r.id)).toEqual(['A', 'B']);
     expect(JSON.stringify(b)).not.toContain('correct');
     expect(b.records.every((r) => Object.keys(r).join() === 'id,weather,place,vehicle,code')).toBe(true);
   });

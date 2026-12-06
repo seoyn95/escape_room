@@ -1,5 +1,6 @@
 // 테스트용 가짜 서버: 실제 라우터를 메모리 저장소와 조절 가능한 시계로 실행한다.
 import type { ApiResponse, StudentAction } from '../../shared/api';
+import { GAME_RULES } from '../../shared/constants';
 import type { StudentState } from '../../shared/views';
 import type { KeyValueStore } from '../../server/db/keyValueStore';
 import { MemoryStore } from '../../server/db/memoryStore';
@@ -63,12 +64,12 @@ export async function teacherLogin(server: TestServer): Promise<string> {
   return result.body.data.token;
 }
 
-export async function createSession(server: TestServer, teacherToken: string, groupCount = 1): Promise<string> {
+export async function createSession(server: TestServer, teacherToken: string, groupCount = 1, durationSec: number = GAME_RULES.defaultDurationSec): Promise<string> {
   const result = await server.teacher<{ sessionId: string }>(teacherToken, {
     op: 'createSession',
     title: '테스트 수업',
     groupCount,
-    durationSec: 240,
+    durationSec,
     requestId: newRequestId(),
   });
   if (!result.body.ok) throw new Error(`수업 생성 실패: ${JSON.stringify(result.body)}`);

@@ -1,7 +1,7 @@
-// 새 수업 만들기 (Figma T-02): 수업 이름, 모둠 수(1~5), 제한 시간(3분~6분, 30초 단위).
+// 새 수업 만들기 (Figma T-02): 수업 이름, 모둠 수(1~5), 활동 시간(5~10분, 1분 단위).
 // 시간은 정해진 보기에서만 고른다 (잘못된 값 방지).
 import { useState, type FormEvent } from 'react';
-import { GAME_RULES } from '../../../shared/constants';
+import { ACTIVITY_DURATIONS_SEC, GAME_RULES } from '../../../shared/constants';
 import { Alert } from '../../components/Alert';
 import { Button } from '../../components/Button';
 import { Chip } from '../../components/Chip';
@@ -10,7 +10,6 @@ import { formatDuration } from './format';
 import { teacherApi } from '../../lib/teacherApi';
 import styles from './Teacher.module.css';
 
-const DURATIONS = [180, 210, 240, 270, 300, 330, 360];
 const GROUPS = [1, 2, 3, 4, 5];
 
 export function CreateSessionForm({ onCreated }: { onCreated: (sessionId: string) => void }) {
@@ -49,9 +48,9 @@ export function CreateSessionForm({ onCreated }: { onCreated: (sessionId: string
           <span className={styles.muted}>15명이면 4모둠(4명, 4명, 4명, 3명)을 권장해요. 모둠마다 기기 2대(A팀, B팀)가 필요해요.</span>
         </div>
         <div className={styles.field}>
-          제한 시간
-          <div className={styles.segment} role="radiogroup" aria-label="제한 시간">
-            {DURATIONS.map((sec) => (
+          활동 시간
+          <div className={styles.segment} role="radiogroup" aria-label="활동 시간">
+            {ACTIVITY_DURATIONS_SEC.map((sec) => (
               <button key={sec} type="button" role="radio" aria-checked={durationSec === sec} className={`${styles.segmentItem} ${durationSec === sec ? styles.segmentOn : ''}`} onClick={() => setDurationSec(sec)}>
                 {formatDuration(sec)}
               </button>

@@ -11,9 +11,9 @@ import {
   type TestServer,
 } from '../helpers/server';
 
-async function startedGroup(server: TestServer, groupId = 'g1', groupCount = 1) {
+async function startedGroup(server: TestServer, groupId = 'g1', groupCount = 1, durationSec?: number) {
   const teacherToken = await teacherLogin(server);
-  const sessionId = await createSession(server, teacherToken, groupCount);
+  const sessionId = await createSession(server, teacherToken, groupCount, durationSec);
   const a = studentClient(server, `${groupId}-a`, sessionId);
   const b = studentClient(server, `${groupId}-b`, sessionId);
   await a.join(groupId, 'A');
@@ -151,7 +151,7 @@ describe('게임 전체 흐름 (E-01 ~ E-06을 서버 수준에서)', () => {
     expect(seenByB.at(-1)?.view?.screen).toBe('M2_RECORD');
 
     await b.act({ type: 'OPEN_RECORD' });
-    await a.act({ type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'RIDE', 'SIT'] } });
+    await a.act({ type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'SIT'] } });
     await snap();
     expect(seenByA.at(-1)?.view).toMatchObject({ screen: 'RELAY', code: '742' });
     await b.act({ type: 'SUBMIT_LOCK', pin: '742' });
@@ -218,13 +218,54 @@ describe('게임 전체 흐름 (E-01 ~ E-06을 서버 수준에서)', () => {
     expect(after.room?.mission).toBe('M2');
     expect(after.room?.progress.M1).toBe('PASSED');
   });
+
+  it('3모둠은 기록 A와 B 중 B를 골라 마지막 열쇠를 얻는다', async () => {
+    const server = createTestServer();
+    const { a, b } = await startedGroup(server, 'g3', 3);
+    await a.act({ type: 'REQUEST_PASS' });
+    const passId = (await b.state()).room!.passRequest!.id;
+    await b.act({ type: 'ACCEPT_PASS', passRequestId: passId });
+
+    await b.act({ type: 'OPEN_RECORD' });
+    await a.act({ type: 'SUBMIT_PUZZLE', answer: { kind: 'M2', verbs: ['RIDE', 'SIT', 'SIT'] } });
+    await b.act({ type: 'SUBMIT_LOCK', pin: '457' });
+
+    await a.act({ type: 'OPEN_MESSAGES' });
+    const ledger = (await b.state()).view;
+    expect(ledger?.screen).toBe('M3_LEDGER');
+    if (ledger?.screen !== 'M3_LEDGER') throw new Error('비밀 약속 장부가 열리지 않았어요.');
+    expect(ledger.records.map((record) => record.id)).toEqual(['A', 'B']);
+    const answer = await b.act({ type: 'SUBMIT_PUZZLE', answer: { kind: 'M3', recordId: 'B' } });
+    expect(answer.body.ok && answer.body.data.outcome).toBe('CORRECT');
+    await a.act({ type: 'SUBMIT_LOCK', pin: '397' });
+    expect((await b.state()).room?.status).toBe('SUCCESS');
+  });
 });
 
 describe('시간과 유효기간', () => {
+  it('새 수업은 5분부터 10분까지 1분 단위로만 만들 수 있다', async () => {
+    const server = createTestServer();
+    const token = await teacherLogin(server);
+    const create = (durationSec: number) => server.teacher(token, {
+      op: 'createSession', title: '시간 선택', groupCount: 1, durationSec, requestId: newRequestId(),
+    });
+    for (const seconds of [300, 360, 420, 480, 540, 600]) {
+      expect((await create(seconds)).body.ok).toBe(true);
+    }
+    for (const seconds of [240, 330, 660]) {
+      expect((await create(seconds)).status).toBe(400);
+    }
+  });
+
   it('마감이 지나면 상태 조회만으로도 시간 종료가 확정되고, 이후 제출은 거절된다 (E-25)', async () => {
     const server = createTestServer();
-    const { a } = await startedGroup(server);
-    server.advance(240_000);
+    const { a, b } = await startedGroup(server, 'g1', 1, 600);
+    const deadline = server.now() + 600_000;
+    expect((await a.state()).room?.deadlineAt).toBe(deadline);
+    expect((await b.state()).room?.deadlineAt).toBe(deadline);
+    server.advance(599_999);
+    expect((await a.state()).room?.status).toBe('ACTIVE');
+    server.advance(1);
     const state = await a.state();
     expect(state.room?.status).toBe('TIMEOUT');
     expect(state.view?.screen).toBe('RESULT');

@@ -42,47 +42,42 @@ export interface GroupFixture {
 export const FIXTURES: Record<GroupId, GroupFixture> = {
   g1: {
     m1: { placeObject: 'bag', actionObject: 'plant', place: 'park', action: 'soccer', candidates: ['borrow', 'park', 'soccer', 'library'], code: '318' },
-    m2: { vehicles: ['bike', 'subway', 'ebike', 'bus'], code: '742' },
+    m2: { vehicles: ['bike', 'subway', 'bus'], code: '742' },
     m3: [
       { id: 'A', weather: 'normal', place: 'library', action: 'borrow', vehicle: 'subway', code: '624', correct: false },
       { id: 'B', weather: 'very', place: 'library', action: 'borrow', vehicle: 'subway', code: '293', correct: true },
-      { id: 'C', weather: 'very', place: 'park', action: 'soccer', vehicle: 'subway', code: '761', correct: false },
     ],
   },
   g2: {
     m1: { placeObject: 'clock', actionObject: 'bag', place: 'library', action: 'borrow', candidates: ['library', 'play', 'riverside', 'borrow'], code: '506' },
-    m2: { vehicles: ['bus', 'subway', 'bike', 'ebike'], code: '293' },
+    m2: { vehicles: ['bus', 'subway', 'bike'], code: '293' },
     m3: [
       { id: 'A', weather: 'very', place: 'park', action: 'soccer', vehicle: 'bike', code: '581', correct: true },
       { id: 'B', weather: 'normal', place: 'park', action: 'soccer', vehicle: 'bike', code: '426', correct: false },
-      { id: 'C', weather: 'very', place: 'park', action: 'soccer', vehicle: 'bus', code: '739', correct: false },
     ],
   },
   g3: {
     m1: { placeObject: 'plant', actionObject: 'clock', place: 'riverside', action: 'play', candidates: ['soccer', 'riverside', 'play', 'park'], code: '861' },
-    m2: { vehicles: ['ebike', 'bike', 'bus', 'subway'], code: '457' },
+    m2: { vehicles: ['bike', 'bus', 'subway'], code: '457' },
     m3: [
       { id: 'A', weather: 'normal', place: 'riverside', action: 'play', vehicle: 'bus', code: '842', correct: false },
-      { id: 'B', weather: 'very', place: 'library', action: 'borrow', vehicle: 'bus', code: '165', correct: false },
-      { id: 'C', weather: 'very', place: 'riverside', action: 'play', vehicle: 'bus', code: '397', correct: true },
+      { id: 'B', weather: 'very', place: 'riverside', action: 'play', vehicle: 'bus', code: '397', correct: true },
     ],
   },
   g4: {
     m1: { placeObject: 'bag', actionObject: 'clock', place: 'park', action: 'soccer', candidates: ['play', 'riverside', 'park', 'soccer'], code: '234' },
-    m2: { vehicles: ['subway', 'bike', 'bus', 'ebike'], code: '915' },
+    m2: { vehicles: ['subway', 'bike', 'bus'], code: '915' },
     m3: [
       { id: 'A', weather: 'very', place: 'park', action: 'soccer', vehicle: 'subway', code: '518', correct: true },
       { id: 'B', weather: 'very', place: 'park', action: 'soccer', vehicle: 'ebike', code: '673', correct: false },
-      { id: 'C', weather: 'normal', place: 'park', action: 'soccer', vehicle: 'subway', code: '284', correct: false },
     ],
   },
   g5: {
     m1: { placeObject: 'plant', actionObject: 'bag', place: 'library', action: 'borrow', candidates: ['borrow', 'park', 'library', 'soccer'], code: '679' },
-    m2: { vehicles: ['bike', 'bus', 'subway', 'ebike'], code: '138' },
+    m2: { vehicles: ['bike', 'bus', 'subway'], code: '138' },
     m3: [
       { id: 'A', weather: 'very', place: 'riverside', action: 'play', vehicle: 'ebike', code: '752', correct: false },
       { id: 'B', weather: 'very', place: 'library', action: 'borrow', vehicle: 'ebike', code: '419', correct: true },
-      { id: 'C', weather: 'normal', place: 'library', action: 'borrow', vehicle: 'ebike', code: '836', correct: false },
     ],
   },
 };

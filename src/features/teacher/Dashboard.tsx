@@ -145,10 +145,15 @@ export function Dashboard({ session, refresh }: { session: TeacherSessionView; r
           <Button size="small" variant="secondary" onClick={() => window.open(`/present/${sid}`, '_blank')}>
             프로젝터 화면
           </Button>
-          <Button size="small" variant="soft-danger" disabled={busy} onClick={endSession}>
-            수업 종료
-          </Button>
         </>
+      )}
+      <Button size="small" variant="secondary" onClick={() => navigate('/teacher')}>
+        수업 재시작
+      </Button>
+      {session.status !== 'ENDED' && (
+        <Button size="small" variant="soft-danger" disabled={busy} onClick={endSession}>
+          수업 종료
+        </Button>
       )}
       {session.status === 'ENDED' && (
         <Button size="small" variant="soft-danger" disabled={busy} onClick={deleteSession}>
