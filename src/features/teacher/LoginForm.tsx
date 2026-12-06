@@ -1,4 +1,3 @@
-// 교사 로그인 (Figma T-01): 비밀번호 하나 (이메일 없음).
 import { useState, type FormEvent } from 'react';
 import { Alert } from '../../components/Alert';
 import { Button } from '../../components/Button';

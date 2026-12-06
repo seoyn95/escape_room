@@ -1,5 +1,3 @@
-// 결과 화면 (Figma 6-01 ~ 6-04, 명세 S-13, S-14).
-// 위: 제목, 모둠, 열쇠, 미션별 결과. 아래: 오늘 배운 두 표현(병음 포함). 학생이 누를 버튼은 없다.
 import { MISSION_IDS, groupNumber } from '../../../shared/constants';
 import type { MissionStatus } from '../../../shared/types';
 import type { Membership, RoomSharedView } from '../../../shared/views';

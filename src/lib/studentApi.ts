@@ -1,4 +1,3 @@
-// 학생 화면에서 쓰는 서버 요청 모음.
 import type { ActionEnvelope, ActionResult } from '../../shared/api';
 import type { GroupId, Role } from '../../shared/types';
 import type { EntryState, StudentState } from '../../shared/views';

@@ -1,5 +1,3 @@
-// 새 수업 만들기 (Figma T-02): 수업 이름, 모둠 수(1~5), 활동 시간(5~10분, 1분 단위).
-// 시간은 정해진 보기에서만 고른다 (잘못된 값 방지).
 import { useState, type FormEvent } from 'react';
 import { ACTIVITY_DURATIONS_SEC, GAME_RULES } from '../../../shared/constants';
 import { Alert } from '../../components/Alert';

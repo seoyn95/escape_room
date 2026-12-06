@@ -1,4 +1,3 @@
-// 불러오는 중이거나 들어갈 수 없을 때 보여 주는 화면 (Figma 1-03).
 import type { ReactNode } from 'react';
 import { Card, CardTitle } from './Card';
 import { ModalIcon } from './Modal';

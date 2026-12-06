@@ -1,4 +1,3 @@
-// 잠금 역할의 비밀번호 입력 (명세 6.5, 7.5, 8.3절).
 import type { ActionResult } from '../../../shared/api.js';
 import { GAME_RULES } from '../../../shared/constants.js';
 import type { MissionId } from '../../../shared/types.js';
@@ -35,7 +34,6 @@ export function submitLock(ctx: ActionContext, pin: string): ActionResult {
   return { outcome: 'WRONG', message: LOCK_WRONG_MESSAGE };
 }
 
-/** 미션별 정답 비밀번호 */
 export function lockCode(content: GroupContent, mission: MissionId): string {
   if (mission === 'M1') return content.fixture.m1.code;
   if (mission === 'M2') return content.fixture.m2.code;

@@ -1,5 +1,3 @@
-// 학생의 게임 행동 하나를 처리하는 입구 (명세 14.2, 14.5절).
-// 순서: 자리 확인 → 같은 요청인지 확인 → 진행 상태 확인 → 행동 처리 → 처리 기록 저장
 import type { ActionEnvelope, ActionResult, StudentAction } from '../../shared/api.js';
 import { getGroupContent } from '../content/groupContent.js';
 import type { ActionContext } from './actions/context.js';
@@ -18,10 +16,8 @@ export interface StudentActionOutput {
 }
 
 export function runStudentAction(doc: SessionDoc, uid: string, envelope: ActionEnvelope, now: number): StudentActionOutput {
-  // 1. 이 자리의 주인인가
   const { room, role } = requireMember(doc, uid, envelope.membershipEpoch);
 
-  // 2. 같은 요청을 다시 보낸 것인가 (응답을 못 받아 재시도한 경우)
   const digest = JSON.stringify({ uid, epoch: envelope.membershipEpoch, mission: envelope.expectedMission, action: envelope.action });
   const previous = room.processed[envelope.requestId];
   if (previous) {
@@ -29,7 +25,6 @@ export function runStudentAction(doc: SessionDoc, uid: string, envelope: ActionE
     return { result: previous.result, revision: room.revision };
   }
 
-  // 3. 지금 게임이 진행 중이고, 화면이 보고 있던 미션이 맞는가
   ensure(room.status !== 'LOBBY', 'NOT_READY', '선생님이 시작하면 게임이 시작됩니다.');
   ensure(room.status !== 'TIMEOUT', 'TIME_EXPIRED');
   ensure(room.status === 'ACTIVE', 'GAME_TERMINAL');
@@ -37,12 +32,14 @@ export function runStudentAction(doc: SessionDoc, uid: string, envelope: ActionE
   ensure(envelope.expectedRevision <= room.revision, 'STALE_STATE');
   ensure(Object.keys(room.processed).length < MAX_PROCESSED_PER_ROOM, 'RATE_LIMIT');
 
-  // 4. 행동 처리
   const ctx: ActionContext = { doc, room, role, content: getGroupContent(room.groupId), now };
   const result = dispatch(ctx, envelope.action, envelope.requestId);
 
-  // 5. 처리 기록 (같은 요청이 다시 오면 같은 결과를 돌려준다)
-  room.processed[envelope.requestId] = { digest, result };
+  room.processed[envelope.requestId] = {
+    digest,
+    result,
+    event: { at: now, role, mission: envelope.expectedMission, action: envelope.action.type },
+  };
   return { result, revision: room.revision };
 }
 

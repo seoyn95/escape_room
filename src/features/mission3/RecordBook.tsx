@@ -1,5 +1,3 @@
-// M3 B팀 비밀 약속 장부 (Figma 5-04 ~ 5-06, 명세 S-10).
-// 친구가 말해 준 내용과 똑같은 기록을 두 개 중에서 고르고, 확인 버튼으로 제출한다.
 import { useState } from 'react';
 import type { RecordId } from '../../../shared/types';
 import { Alert } from '../../components/Alert';

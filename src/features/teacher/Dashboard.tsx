@@ -1,6 +1,3 @@
-// 교사 수업 관제 (Figma T-04 ~ T-09, 명세 S-18).
-// 수업 상태에 따라 세 가지로 보인다: 시작 전(T-04), 진행 중(T-05), 종료 뒤(T-09).
-// 모둠 상세(T-06)와 확인 창(T-07, T-08)도 여기서 연다.
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import type { ApiResponse } from '../../../shared/api';
@@ -13,6 +10,7 @@ import { Chip } from '../../components/Chip';
 import { formatSeconds, useCountdown } from '../../hooks/useCountdown';
 import { copyText } from '../../lib/clipboard';
 import { teacherApi } from '../../lib/teacherApi';
+import { ActivityReport } from './ActivityReport';
 import { GroupCard, type GroupCommands } from './GroupCard';
 import { GroupDetail } from './GroupDetail';
 import { JoinQr, joinUrl } from './JoinQr';
@@ -35,6 +33,7 @@ export function Dashboard({ session, refresh }: { session: TeacherSessionView; r
   const [dialog, setDialog] = useState<Dialog | null>(null);
   const [detailId, setDetailId] = useState<GroupId | null>(null);
   const [showQr, setShowQr] = useState(false);
+  const [showAnalysis, setShowAnalysis] = useState(false);
   const remaining = useCountdown(session.status === 'RUNNING' ? session.deadlineAt : null);
   const timeOver = remaining === 0;
   const sid = session.sessionId;
@@ -136,7 +135,7 @@ export function Dashboard({ session, refresh }: { session: TeacherSessionView; r
       )}
       {session.status !== 'ENDED' && (
         <>
-          <Button size="small" variant="secondary" onClick={() => setShowQr(!showQr)}>
+          <Button size="small" variant="secondary" aria-expanded={showQr} onClick={() => setShowQr(!showQr)}>
             {showQr ? 'QR 접기' : 'QR 보기'}
           </Button>
           <Button size="small" variant="secondary" onClick={copyLink}>
@@ -147,6 +146,9 @@ export function Dashboard({ session, refresh }: { session: TeacherSessionView; r
           </Button>
         </>
       )}
+      <Button size="small" variant="secondary" aria-expanded={showAnalysis} onClick={() => setShowAnalysis(!showAnalysis)}>
+        {showAnalysis ? '분석 접기' : '활동 및 장애 분석'}
+      </Button>
       <Button size="small" variant="secondary" onClick={() => navigate('/teacher')}>
         수업 재시작
       </Button>
@@ -168,9 +170,10 @@ export function Dashboard({ session, refresh }: { session: TeacherSessionView; r
       {message && <Alert kind={message.tone === 'error' ? 'error' : 'success'}>{message.text}</Alert>}
       {showQr && (
         <div className={styles.qrPanel}>
-          <JoinQr sessionId={sid} size={220} />
+          <JoinQr sessionId={sid} size={640} />
         </div>
       )}
+      {showAnalysis && <ActivityReport key={sid} sessionId={sid} />}
 
       {detailRoom ? (
         <GroupDetail room={detailRoom} sessionStatus={session.status} commands={commandsFor(detailRoom)} busy={busy} onBack={() => setDetailId(null)} />
@@ -264,7 +267,6 @@ export function Dashboard({ session, refresh }: { session: TeacherSessionView; r
   );
 }
 
-/** 오늘의 표현 복습 (Figma T-09) */
 function ReviewPanel() {
   const groups = [
     { title: '이동 목적: 去 + 장소 + 할 일', items: [['我们去公园踢足球。', 'Wǒmen qù gōngyuán tī zúqiú.'], ['我们去图书馆借书。', 'Wǒmen qù túshūguǎn jiè shū.']] },

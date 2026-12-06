@@ -1,5 +1,3 @@
-// M2 B팀 이동 기록 (Figma 3-02, 3-03, 명세 S-07).
-// 기록을 펼쳐야 A팀이 장치를 작동할 수 있다. 동사(骑, 坐)는 B팀 화면에 없다.
 import { M2_VEHICLES, TOKENS } from '../../../shared/vocabulary';
 import { Alert } from '../../components/Alert';
 import { Button } from '../../components/Button';

@@ -1,4 +1,3 @@
-// 대기 중에 자리에서 나가기 (S-02).
 import { leaveSlot } from '../../domain/membership.js';
 import { applyTimeouts } from '../../domain/progress.js';
 import { mutateSession, type RepoDeps } from '../../db/sessionRepository.js';
@@ -9,7 +8,7 @@ export async function handleLeave(deps: RepoDeps, uid: string, input: { sessionI
   const { now } = await mutateSession(deps, input.sessionId, (doc, now) => {
     ensureNotExpired(doc, now);
     applyTimeouts(doc, now);
-    leaveSlot(doc, uid, input.membershipEpoch);
+    leaveSlot(doc, uid, input.membershipEpoch, now);
   });
   return okResponse({ left: true }, now);
 }

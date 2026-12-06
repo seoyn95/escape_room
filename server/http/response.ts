@@ -1,6 +1,7 @@
-// 응답 만들기 (명세 15.1절 응답 모양). 게임 응답은 캐시하지 않는다.
+import { randomUUID } from 'node:crypto';
 import type { ApiError, ApiSuccess, ErrorCode } from '../../shared/api.js';
-import { ERROR_MESSAGES, GameError } from '../domain/errors.js';
+import { ERROR_MESSAGES, GameError, OperationalError } from '../domain/errors.js';
+import { sessionReference } from './sessionRef.js';
 
 const HTTP_STATUS: Record<ErrorCode, number> = {
   INVALID_INPUT: 400,
@@ -39,8 +40,19 @@ export function okResponse<T>(data: T, serverNow: number, revision?: number): Re
   return new Response(JSON.stringify(body), { status: 200, headers: HEADERS });
 }
 
-/** 어떤 오류든 학생에게 보여 줄 수 있는 응답으로 바꾼다. 내부 정보(경로, 스택)는 내보내지 않는다. */
-export function errorResponse(error: unknown, serverNow: number): Response {
+interface RequestContext {
+  route: 'student' | 'teacher';
+  operation?: string;
+  action?: string;
+  sessionId?: string;
+  startedAt: number;
+}
+
+const TRACKED_REJECTIONS = new Set<ErrorCode>([
+  'SLOT_TAKEN', 'STALE_EPOCH', 'STALE_STATE', 'MISSION_MISMATCH', 'GATE_CLOSED', 'REQUEST_ID_CONFLICT', 'RATE_LIMIT',
+]);
+
+export function errorResponse(error: unknown, serverNow: number, context: RequestContext): Response {
   let code: ErrorCode = 'SERVER_ERROR';
   let message = ERROR_MESSAGES.SERVER_ERROR;
   let retryAfterMs: number | undefined;
@@ -49,12 +61,22 @@ export function errorResponse(error: unknown, serverNow: number): Response {
     code = error.code;
     message = error.message;
     retryAfterMs = error.retryAfterMs;
-  } else {
-    // 예상 못 한 오류는 서버 기록에만 남긴다 (정답이나 비밀번호는 담기지 않는 오류 메시지만)
-    console.error('[server error]', error instanceof Error ? error.message : 'unknown');
   }
 
   const body: ApiError = { ok: false, serverNow, error: { code, message } };
   if (retryAfterMs !== undefined) body.error.retryAfterMs = retryAfterMs;
-  return new Response(JSON.stringify(body), { status: HTTP_STATUS[code], headers: HEADERS });
+  const status = HTTP_STATUS[code];
+  if (status >= 500 || TRACKED_REJECTIONS.has(code)) {
+    const traceId = randomUUID();
+    const event = JSON.stringify({
+      event: 'escape_room_request_failure', traceId, route: context.route, operation: context.operation,
+      action: context.action, sessionRef: context.sessionId ? sessionReference(context.sessionId) : undefined,
+      code, reason: error instanceof OperationalError ? error.reason : code, status,
+      durationMs: Math.max(0, serverNow - context.startedAt), at: new Date(serverNow).toISOString(),
+    });
+    if (status >= 500) console.error(event);
+    else console.warn(event);
+    body.error.traceId = traceId;
+  }
+  return new Response(JSON.stringify(body), { status, headers: HEADERS });
 }

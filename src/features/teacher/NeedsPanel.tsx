@@ -1,4 +1,3 @@
-// "확인이 필요해요" 목록 (Figma T-05). 항목을 누르면 그 모둠 상세로 간다.
 import type { GroupId } from '../../../shared/types';
 import type { TeacherSessionView } from '../../../shared/views';
 import { Chip } from '../../components/Chip';

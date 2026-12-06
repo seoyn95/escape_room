@@ -1,7 +1,3 @@
-// 폴더 경계와 표기 규칙 검사.
-// 1. 화면 코드(src)는 서버 코드(server, api)를 불러오지 않는다 (명세 12.3절: 정답 유출 방지)
-// 2. shared 폴더도 서버 코드를 불러오지 않는다
-// 3. 화면에 보이는 글과 코드에 가운뎃점을 쓰지 않는다 (사용자 표기 규칙)
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';

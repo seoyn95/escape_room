@@ -1,4 +1,3 @@
-// 탐색 역할의 행동: M1 사물 조사, M2 기록 펼치기, M3 메시지 확인.
 import type { ActionResult } from '../../../shared/api.js';
 import type { ObjectId } from '../../../shared/types.js';
 import { ensure } from '../errors.js';
@@ -15,7 +14,6 @@ export function discoverObject(ctx: ActionContext, objectId: ObjectId): ActionRe
   const m1 = ctx.content.fixture.m1;
   const isClue = objectId === m1.placeObject || objectId === m1.actionObject;
 
-  // 같은 사물을 다시 누르면 결과만 다시 보여 주고 상태는 그대로 둔다.
   if (progress.discoveredObjects.includes(objectId)) {
     return { outcome: 'ALREADY', message: null };
   }
@@ -48,7 +46,6 @@ export function openMessages(ctx: ActionContext): ActionResult {
   return { outcome: 'OPENED', message: null };
 }
 
-/** M1에서 A가 단서 두 개를 모두 찾았는가 */
 export function m1CluesFound(ctx: Pick<ActionContext, 'room' | 'content'>): number {
   const { placeObject, actionObject } = ctx.content.fixture.m1;
   const found = ctx.room.missions.M1.discoveredObjects;

@@ -1,0 +1,79 @@
+.activityReport {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(12px, 3vw, 32px);
+  background: #f8faf7;
+  color: #24382d;
+  border: 1px solid #d5dfd3;
+  border-radius: 18px;
+  font: 15px/1.6 system-ui, sans-serif;
+}
+
+.activityReport h2, .activityReport h3, .activityReport p, .activityReport dl {
+  margin: 0;
+}
+
+.activityReport h2 {
+  font-size: clamp(23px, 4vw, 34px);
+  line-height: 1.25;
+}
+
+.activityReport h3 {
+  margin-top: 24px;
+  font-size: 20px;
+}
+
+.activityReport p {
+  margin-top: 8px;
+  color: #4f6157;
+  overflow-wrap: anywhere;
+}
+
+.activityReport code { color: #1a533c; }
+
+.activityReport .activity-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.activityReport .activity-metrics div, .activityReport .activity-scroll {
+  background: #fff;
+  border: 1px solid #d5dfd3;
+  border-radius: 12px;
+}
+
+.activityReport .activity-metrics div { padding: 12px 14px; }
+.activityReport dt { font-size: 13px; color: #4f6157; }
+.activityReport dd { margin: 0; font-size: 24px; font-weight: 700; }
+.activityReport .activity-note { color: #80500d; }
+.activityReport .activity-scroll { margin-top: 8px; overflow: auto; }
+.activityReport .activity-timeline { max-height: 450px; }
+
+.activityReport table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+
+.activityReport th, .activityReport td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #e3e9e1;
+  white-space: nowrap;
+}
+
+.activityReport thead th { position: sticky; top: 0; background: #e9f0e9; }
+.activityReport tbody tr:last-child > * { border-bottom: none; }
+.activityReport tr[data-attention="true"] td { background: #fff7e8; }
+
+@media print {
+  .activityReport { max-width: none; border: none; padding: 0; }
+  .activityReport .activity-timeline { max-height: none; }
+  .activityReport .activity-scroll { overflow: visible; }
+  .activityReport thead th { position: static; }
+}

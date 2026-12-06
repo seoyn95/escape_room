@@ -1,9 +1,5 @@
-// 화면과 서버가 주고받는 요청/응답 모양 (명세 15절).
-// 실제 주소는 두 개뿐이다: POST /api/student, POST /api/teacher
-// 요청 본문의 op 값으로 어떤 일을 할지 정한다.
 import type { GroupId, MissionId, ObjectId, PassReason, RecordId, Role, TokenId, Verb } from './types';
 
-// ---------- 학생 행동 (게임 안) ----------
 
 export type StudentAction =
   | { type: 'DISCOVER_OBJECT'; objectId: ObjectId }
@@ -30,7 +26,6 @@ export interface ActionEnvelope {
   action: StudentAction;
 }
 
-// ---------- 학생 요청 ----------
 
 export type StudentRequest =
   | { op: 'entry'; sessionId: string }
@@ -60,13 +55,13 @@ export interface ActionResult {
   message: string | null;
 }
 
-// ---------- 교사 요청 ----------
 
 export type TeacherRequest =
   | { op: 'login'; password: string }
   | { op: 'listSessions' }
   | { op: 'createSession'; title: string; groupCount: number; durationSec: number; requestId: string }
   | { op: 'state'; sessionId: string }
+  | { op: 'analytics'; sessionId: string }
   | { op: 'startAll'; sessionId: string; requestId: string }
   | { op: 'startGroup'; sessionId: string; groupId: GroupId; requestId: string }
   | { op: 'forcePass'; sessionId: string; groupId: GroupId; reason: PassReason; requestId: string }
@@ -75,7 +70,6 @@ export type TeacherRequest =
   | { op: 'endSession'; sessionId: string; requestId: string }
   | { op: 'deleteSession'; sessionId: string; confirm: true; requestId: string };
 
-// ---------- 응답 ----------
 
 export type ErrorCode =
   | 'INVALID_INPUT'
@@ -112,7 +106,7 @@ export interface ApiSuccess<T> {
 export interface ApiError {
   ok: false;
   serverNow: number;
-  error: { code: ErrorCode; message: string; retryAfterMs?: number };
+  error: { code: ErrorCode; message: string; retryAfterMs?: number; traceId?: string };
 }
 
 export type ApiResponse<T> = ApiSuccess<T> | ApiError;

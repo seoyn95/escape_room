@@ -1,4 +1,3 @@
-// 역할별 화면 정보에 보면 안 되는 내용이 섞이지 않는지 검사 (명세 13.4절, D-14, I-19, I-22)
 import { describe, expect, it } from 'vitest';
 import type { Role } from '../../shared/types';
 import { getGroupContent } from '../../server/content/groupContent';
@@ -22,7 +21,6 @@ describe('M1 정보 공개', () => {
     if (view.screen !== 'M1_EXPLORE') return;
     expect(view.cluesFound).toBe(1);
     expect(view.objects.find((o) => o.id === 'bag')?.result).toEqual({ kind: 'clue', token: 'park' });
-    // 조사하지 않은 화분의 단서는 보내지 않는다
     expect(view.objects.find((o) => o.id === 'plant')?.result).toBeNull();
     expect(viewJson(doc, 'A')).not.toContain('soccer');
     expect(viewJson(doc, 'A')).not.toContain('318');
@@ -107,7 +105,7 @@ describe('M3 정보 공개', () => {
     const b = buildRoleView(doc.rooms.g1!, 'B', content);
     expect(b.screen).toBe('M3_LEDGER');
     if (b.screen !== 'M3_LEDGER') return;
-    expect(b.records.map((r) => r.id)).toEqual(['A', 'B']);
+    expect(b.records.map((r) => [r.id, r.vehicle])).toEqual([['A', 'bus'], ['B', 'subway']]);
     expect(JSON.stringify(b)).not.toContain('correct');
     expect(b.records.every((r) => Object.keys(r).join() === 'id,weather,place,vehicle,code')).toBe(true);
   });

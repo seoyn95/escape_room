@@ -1,4 +1,3 @@
-// /join/:sessionId  입장 화면 (Figma 1-01 ~ 1-03). 이미 자리가 있는 기기는 게임 화면으로 바로 보낸다.
 import { useCallback, useEffect } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import type { EntryState } from '../../shared/views';

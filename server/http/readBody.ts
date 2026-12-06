@@ -1,4 +1,3 @@
-// 요청 본문(JSON) 읽기. 너무 크거나 JSON이 아니면 거절한다.
 import { GameError } from '../domain/errors.js';
 
 const MAX_BODY_BYTES = 16 * 1024;

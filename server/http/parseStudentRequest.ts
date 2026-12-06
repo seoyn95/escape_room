@@ -1,4 +1,3 @@
-// 학생 요청 본문을 검사해서 정해진 모양(StudentRequest)으로 바꾼다.
 import type { ActionEnvelope, PuzzleAnswer, StudentAction, StudentRequest } from '../../shared/api.js';
 import { GROUP_IDS, MISSION_IDS, OBJECT_IDS, RECORD_IDS, ROLES, VERBS } from '../../shared/constants.js';
 import type { TokenId } from '../../shared/types.js';

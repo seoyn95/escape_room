@@ -1,4 +1,3 @@
-// 교사 화면에 쓰는 글자 만들기 (명세 10.0절: 서버가 실제로 아는 정보만 문장으로 보여 준다).
 import { groupNumber } from '../../../shared/constants';
 import type { Role } from '../../../shared/types';
 import type { TeacherRoomView, TeacherSessionView } from '../../../shared/views';
@@ -10,7 +9,6 @@ const MISSION_LABEL = { M1: '미션 1 편지', M2: '미션 2 제어실', M3: '�
 
 export const groupName = (room: TeacherRoomView) => `${groupNumber(room.groupId)}모둠`;
 
-/** 카드 오른쪽 위 상태 칩 */
 export function stateChip(room: TeacherRoomView): [string, ChipColor] {
   switch (room.status) {
     case 'LOBBY':
@@ -28,7 +26,6 @@ export function stateChip(room: TeacherRoomView): [string, ChipColor] {
   }
 }
 
-/** 접속 칩 글자 */
 export function slotLabel(room: TeacherRoomView, role: Role): { text: string; ok: boolean } {
   const slot = room.slots[role];
   if (!slot.joined) return { text: '접속 전', ok: false };
@@ -36,7 +33,6 @@ export function slotLabel(room: TeacherRoomView, role: Role): { text: string; ok
   return { text: slot.online ? '접속' : '끊김', ok: slot.online };
 }
 
-/** 끊긴 자리가 있으면 그 팀과 끊긴 시간 (10초 넘게) */
 export function disconnected(room: TeacherRoomView): { role: Role; seconds: number } | null {
   if (room.status !== 'ACTIVE' && room.status !== 'LOBBY') return null;
   for (const role of ['A', 'B'] as const) {
@@ -46,7 +42,6 @@ export function disconnected(room: TeacherRoomView): { role: Role; seconds: numb
   return null;
 }
 
-/** 모둠의 지금 상황을 한 문장으로 */
 export function progressText(room: TeacherRoomView): string {
   const off = disconnected(room);
   if (off) return `${off.role}팀 연결이 ${off.seconds}초째 끊겼어요.`;
@@ -67,14 +62,12 @@ export function progressText(room: TeacherRoomView): string {
   return room.messagesOpened ? 'A팀이 수신기를 켰어요. B팀이 장부에서 기록을 찾는 중이에요.' : 'A팀이 아직 수신기를 켜지 않았어요.';
 }
 
-/** 지금 미션의 오답 횟수 */
 export function errorsText(room: TeacherRoomView): string | null {
   if (!room.mission) return null;
   const m = room.missions[room.mission];
   return `오답: 문제 ${m.puzzleAttempts}회, 비밀번호 ${m.lockAttempts}회${m.hintUsed ? ', 힌트 사용' : ''}`;
 }
 
-/** "확인이 필요해요" 목록 (명세 S-18 v1.1) */
 export function needs(session: TeacherSessionView): { title: string; detail: string; color: ChipColor; groupId: TeacherRoomView['groupId'] }[] {
   const items: ReturnType<typeof needs> = [];
   for (const room of session.rooms) {

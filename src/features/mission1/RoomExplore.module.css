@@ -1,4 +1,3 @@
-/* 방 그림과 같은 크기의 투명한 층. 조사 지점을 그림 위에 놓는다 */
 .layer {
   position: absolute;
   inset: 0;

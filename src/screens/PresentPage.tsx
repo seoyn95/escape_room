@@ -1,5 +1,3 @@
-// /present/:sessionId  프로젝터 화면 (Figma T-03, 명세 S-17). QR, 제목, 규칙만 크게 보여 준다.
-// 정답, 비밀번호, 관리 버튼은 넣지 않는다. 제한 시간은 선생님이 정한 값이다. 교사 로그인이 된 브라우저에서만 열린다.
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Chip } from '../components/Chip';
@@ -21,7 +19,6 @@ export function PresentPage() {
   useEffect(() => {
     if (!loggedIn) return;
     teacherApi.state(sessionId).then((result) => {
-      // 제한 시간만 꺼내 쓰고, 나머지(정답표 등)는 화면에 쓰지 않는다
       if (result.ok) setDurationSec(result.data.durationSec);
       else setError(result.error.message);
     });
@@ -49,7 +46,7 @@ export function PresentPage() {
         <Chip color="beige">같은 화면을 두 명이 쓰면 읽는 사람과 누르는 사람을 문제마다 바꿔요</Chip>
       </section>
       <section className={`${styles.presentQr} pop-in`}>
-        <JoinQr sessionId={sessionId} size={360} />
+        <JoinQr sessionId={sessionId} size={1024} />
         <strong className={styles.presentQrTitle}>QR로 입장하세요!</strong>
       </section>
     </main>

@@ -27,7 +27,6 @@
   pointer-events: none;
 }
 
-/* 실제 입력 칸은 보이지 않게 위에 겹쳐 두어 기기 키보드로도 입력할 수 있게 한다 */
 .input {
   position: absolute;
   inset: 0;

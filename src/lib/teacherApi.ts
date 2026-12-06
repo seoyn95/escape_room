@@ -1,6 +1,6 @@
-// 교사 화면에서 쓰는 서버 요청 모음. 교사 토큰은 탭을 닫으면 사라지는 sessionStorage에 둔다.
 import type { GroupId, PassReason, Role } from '../../shared/types';
 import type { SessionListItem, TeacherSessionView } from '../../shared/views';
+import type { SessionAnalytics } from '../../shared/sessionAnalytics';
 import { postApi } from './apiClient';
 import { newRequestId } from './randomId';
 
@@ -23,7 +23,6 @@ export function saveTeacherToken(token: string | null): void {
     if (token) sessionStorage.setItem(TOKEN_KEY, token);
     else sessionStorage.removeItem(TOKEN_KEY);
   } catch {
-    // 저장소를 못 쓰면 새로고침 때 다시 로그인하면 된다
   }
 }
 
@@ -36,6 +35,7 @@ export const teacherApi = {
   createSession: (title: string, groupCount: number, durationSec: number) =>
     send<{ sessionId: string }>(withId({ op: 'createSession', title, groupCount, durationSec })),
   state: (sessionId: string) => send<TeacherSessionView>({ op: 'state', sessionId }),
+  analytics: (sessionId: string) => send<SessionAnalytics>({ op: 'analytics', sessionId }),
   startAll: (sessionId: string) => send(withId({ op: 'startAll', sessionId })),
   startGroup: (sessionId: string, groupId: GroupId) => send(withId({ op: 'startGroup', sessionId, groupId })),
   forcePass: (sessionId: string, groupId: GroupId, reason: PassReason) =>

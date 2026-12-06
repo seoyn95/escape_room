@@ -1,6 +1,3 @@
-// 게임 행동을 서버에 보낸다.
-// 화면이 보고 있던 미션, 자리 번호표를 함께 보내서, 이미 바뀐 상황에 잘못 적용되지 않게 한다.
-// 연결이 끊겨 실패하면 같은 요청 번호로 한 번 더 보낸다 (서버가 중복 처리하지 않음).
 import { useCallback, useEffect, useRef } from 'react';
 import type { ActionEnvelope, ActionResult, ApiResponse, StudentAction } from '../../shared/api';
 import type { StudentState } from '../../shared/views';

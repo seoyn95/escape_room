@@ -1,4 +1,3 @@
-// 교사 관제 화면 정보 (명세 S-18, 10.0절, 26.5절). 정답표도 함께 담는다. 교사 인증을 통과한 요청에만 보낸다.
 import { MISSION_IDS } from '../../shared/constants.js';
 import type { MissionId, Role } from '../../shared/types.js';
 import type { TeacherMissionView, TeacherRoomView, TeacherSessionView } from '../../shared/views.js';
@@ -7,7 +6,6 @@ import { m1CluesFound } from '../domain/actions/explore.js';
 import { listRooms, type RoomState, type SessionDoc } from '../domain/model.js';
 import { activePassRequest } from '../domain/rules.js';
 
-/** 자리 하나의 접속 상태: 지금 접속 중인지, 마지막 신호 뒤 몇 초가 지났는지 */
 export interface SlotPresence {
   online: boolean;
   agoSec: number | null;

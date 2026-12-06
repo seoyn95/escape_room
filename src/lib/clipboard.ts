@@ -4,11 +4,9 @@ export async function copyText(text: string): Promise<boolean> {
       await navigator.clipboard.writeText(text);
       return true;
     } catch {
-      // The browser may block clipboard access even when the API is available.
     }
   }
 
-  // Local network HTTP addresses may not expose the Clipboard API.
   const previousFocus = document.activeElement;
   const field = document.createElement('textarea');
   field.value = text;

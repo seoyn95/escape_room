@@ -1,5 +1,3 @@
-// 비밀번호 입력 (Figma 2-14, 2-15, 3-09, 3-10, 5-08, 5-09, 명세 S-05).
-// 친구가 정답을 맞히면 자동으로 열린다. 비밀번호는 이 화면에 오지 않는다.
 import { useState } from 'react';
 import { Alert } from '../../components/Alert';
 import { Keypad } from '../../components/Keypad';

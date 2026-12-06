@@ -1,4 +1,3 @@
-// 상태를 보여 주는 작은 알약 (Figma UI/칩).
 import type { ReactNode } from 'react';
 import styles from './Chip.module.css';
 

@@ -1,5 +1,3 @@
-// 두 번 이상 틀리면 "힌트 보기" 버튼이 나오고, 누르면 힌트를 보여 준다 (명세 F-24).
-// 문제 힌트는 큰 보조 버튼과 말풍선, 잠금 힌트는 작은 버튼과 작은 알약 (Figma 2-11, 2-15).
 import { Button } from '../../components/Button';
 import { Chip } from '../../components/Chip';
 import { SpeechBubble } from '../../components/SpeechBubble';

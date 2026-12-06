@@ -1,4 +1,3 @@
-// 학생 입장 QR 코드 (F-23). 외부 서비스 없이 이 기기에서 바로 그린다.
 import QRCode from 'qrcode';
 import { useEffect, useState } from 'react';
 import styles from './Teacher.module.css';

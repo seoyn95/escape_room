@@ -1,4 +1,3 @@
-// 입장 화면(S-01) 정보: 모둠별 자리 점유 여부.
 import type { RepoDeps } from '../../db/sessionRepository.js';
 import { okResponse } from '../../http/response.js';
 import { buildEntryState } from '../../views/studentView.js';

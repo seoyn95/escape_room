@@ -1,4 +1,3 @@
-// 게임 규칙 단위 테스트 (명세 20.1절 D-01 ~ D-40)
 import { describe, expect, it } from 'vitest';
 import { joinSlot, setReady } from '../../server/domain/membership';
 import { runStudentAction } from '../../server/domain/studentAction';
@@ -352,7 +351,6 @@ describe('PASS', () => {
     act(doc, UID_B, { type: 'REQUEST_PASS' }, T0);
     const passId = room(doc).passRequest!.id;
     act(doc, UID_A, { type: 'SUBMIT_LOCK', pin: '318' }, T0);
-    // 정답이 먼저 확정됐으므로 같은 화면에서 뒤늦게 누른 동의는 거절된다
     expectGameError(
       () => runStudentAction(doc, UID_A, { requestId: 'late-accept', expectedRevision: 0, expectedMission: 'M1', membershipEpoch: 1, action: { type: 'ACCEPT_PASS', passRequestId: passId } }, T0),
       'MISSION_MISMATCH',
@@ -486,12 +484,11 @@ describe('끝난 뒤와 교사', () => {
 
   it('D-32 자리를 회수하면 예전 번호표로 보낸 요청은 거절된다', () => {
     const doc = makeStarted();
-    revokeSlot(doc, 'g1', 'A');
+    revokeSlot(doc, 'g1', 'A', T0);
     expectGameError(
       () => runStudentAction(doc, UID_A, { requestId: 'x', expectedRevision: 0, expectedMission: 'M1', membershipEpoch: 1, action: { type: 'DISCOVER_OBJECT', objectId: 'bag' } }, T0),
       'FORBIDDEN',
     );
-    // 회수할 때 번호표 1 → 2, 새 기기가 들어올 때 2 → 3. 진행 상황은 그대로다.
     const joined = joinSlot(doc, 'uid-a-new', 'g1', 'A', T0);
     expect(joined.epoch).toBe(3);
     expect(room(doc).currentMission).toBe('M1');
@@ -546,7 +543,6 @@ describe('불변식', () => {
   });
 
   it('D-35 다른 미션의 비밀번호와 같은 숫자를 넣어도 미션과 단계가 안 맞으면 거절', () => {
-    // 1모둠 M3 정답 293은 2모둠 M2 비밀번호와 같다. 1모둠 M1 잠금에는 통하지 않아야 한다.
     const doc = makeStarted();
     act(doc, UID_A, { type: 'DISCOVER_OBJECT', objectId: 'bag' }, T0);
     act(doc, UID_A, { type: 'DISCOVER_OBJECT', objectId: 'plant' }, T0);

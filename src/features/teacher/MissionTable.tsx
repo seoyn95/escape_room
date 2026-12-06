@@ -1,4 +1,3 @@
-// 모둠별 미션 진행 표 (Figma T-05, T-09).
 import { MISSION_IDS } from '../../../shared/constants';
 import type { MissionStatus } from '../../../shared/types';
 import type { TeacherRoomView } from '../../../shared/views';

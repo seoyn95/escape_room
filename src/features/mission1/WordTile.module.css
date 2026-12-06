@@ -63,7 +63,6 @@
   justify-content: center;
 }
 
-/* 힌트를 연 뒤에만 쓰는 색 */
 .place {
   background: var(--color-place-hint);
   border-color: #9cc7e8;

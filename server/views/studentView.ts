@@ -1,5 +1,3 @@
-// 학생 한 명에게 보낼 화면 정보를 만든다 (명세 13.4절 공개 표).
-// 저장된 상태를 통째로 복사하지 않고, 보여 줄 항목만 하나씩 골라 담는다.
 import { GAME_RULES } from '../../shared/constants.js';
 import type { MissionId, Role, TokenId } from '../../shared/types.js';
 import type {
@@ -71,7 +69,6 @@ export function buildRoleView(room: RoomState, role: Role, content: GroupContent
   const roles = MISSION_ROLES[mission];
 
   if (room.phase === 'LOCK') {
-    // 문제를 푼 쪽은 비밀번호를 보고, 잠금 쪽은 입력만 한다. 잠금 쪽에는 비밀번호를 절대 보내지 않는다.
     if (role === roles.decoder) {
       return { screen: 'RELAY', mission, code: lockCode(content, mission), solved: solvedSummary(mission, content) };
     }
@@ -129,7 +126,6 @@ function buildDecoderView(room: RoomState, mission: MissionId, content: GroupCon
   if (mission === 'M1') {
     const candidates: CandidateView[] = content.fixture.m1.candidates.map((id: TokenId) => ({
       id,
-      // 색깔 힌트는 힌트를 연 뒤에만 보낸다.
       category: progress.puzzleHintUsed ? (TOKENS[id].category === 'place' ? 'place' : 'action') : null,
     }));
     return { screen: 'M1_BUILD', candidates, cluesFound: m1CluesFound({ room, content }), ...status };
@@ -152,7 +148,6 @@ function solvedSummary(mission: MissionId, content: GroupContent) {
       phrases: content.fixture.m2.vehicles.map((vehicle, i) => ({ vehicle, verb: content.m2Verbs[i] })),
     };
   }
-  // M3 정답 기록은 B팀이 이미 장부에서 본 내용이라 그대로 보여 줘도 된다 (Figma 5-07)
   const r = content.m3Correct;
   return { kind: 'M3' as const, recordId: r.id, record: { id: r.id, weather: r.weather, place: r.place, vehicle: r.vehicle, code: r.code } };
 }
@@ -167,7 +162,6 @@ function buildResultView(room: RoomState, content: GroupContent): RoleView {
   };
 }
 
-/** 입장 화면 정보: 모둠별 자리 점유 여부만 알려 준다 (누가 앉았는지는 알려 주지 않음) */
 export function buildEntryState(doc: SessionDoc, uid: string, now: number): EntryState {
   const found = findMember(doc, uid);
   return {

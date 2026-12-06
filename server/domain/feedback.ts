@@ -1,5 +1,3 @@
-// 오답 안내와 힌트 문구 (명세 6.4, 7.3, 8.3, S-05, v1.1 10.0절의 Figma 문구).
-// 정답 자체를 알려 주는 문구는 쓰지 않는다.
 import type { MissionId } from '../../shared/types.js';
 
 export function puzzleWrongMessage(mission: MissionId, attempts: number): string {

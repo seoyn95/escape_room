@@ -1,5 +1,3 @@
-// PASS 요청, 동의, 거절, 취소 (명세 3.3절).
-// 요청만으로는 PASS가 소모되지 않는다. 상대 역할이 동의해야 확정된다.
 import type { ActionResult } from '../../../shared/api.js';
 import { GAME_RULES } from '../../../shared/constants.js';
 import { ensure } from '../errors.js';
@@ -15,7 +13,6 @@ export function requestPass(ctx: ActionContext, requestId: string): ActionResult
 
   const existing = activePassRequest(ctx.room, ctx.now);
   if (existing) {
-    // 먼저 온 요청을 유지한다. 상대가 이미 요청했다면 동의 버튼을 쓰면 된다.
     return { outcome: 'PASS_PENDING', message: null };
   }
 

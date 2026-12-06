@@ -1,4 +1,3 @@
-// 최근 수업 목록 (Figma T-02 아래).
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { SessionListItem } from '../../../shared/views';

@@ -1,4 +1,3 @@
-// 학생 게임 상태를 1초마다 가져온다. 게임이 끝나면 5초 간격으로 늦춘다 (서버 호출 절약).
 import { useCallback, useEffect, useState } from 'react';
 import type { StudentState } from '../../shared/views';
 import { studentApi } from '../lib/studentApi';

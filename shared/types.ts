@@ -1,4 +1,3 @@
-// 게임에서 쓰는 기본 이름표(타입). 화면과 서버가 같이 쓴다.
 import type { GROUP_IDS, MISSION_IDS, OBJECT_IDS, RECORD_IDS, ROLES, VERBS } from './constants';
 
 export type Role = (typeof ROLES)[number];

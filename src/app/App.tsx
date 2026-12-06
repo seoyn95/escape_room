@@ -1,4 +1,3 @@
-// 주소별 화면 연결 (명세 10절 URL).
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { StatusScreen } from '../components/StatusScreen';
 import { HomePage } from '../screens/HomePage';

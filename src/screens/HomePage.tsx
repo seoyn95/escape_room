@@ -1,4 +1,3 @@
-// 첫 화면 (주소에 수업 번호 없이 들어온 경우).
 import { Link } from 'react-router-dom';
 import { StatusScreen } from '../components/StatusScreen';
 import { GAME_TITLE } from '../content/labels';

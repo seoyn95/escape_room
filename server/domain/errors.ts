@@ -1,7 +1,5 @@
-// 규칙에 맞지 않는 요청을 거절할 때 쓰는 오류.
 import type { ErrorCode } from '../../shared/api.js';
 
-/** 학생과 교사 화면에 보여 줄 기본 안내 문구 (명세 15.4절) */
 export const ERROR_MESSAGES: Record<ErrorCode, string> = {
   INVALID_INPUT: '입력 형식이 올바르지 않아요.',
   AUTH_REQUIRED: '다시 접속해 주세요.',
@@ -39,7 +37,15 @@ export class GameError extends Error {
   }
 }
 
-/** 조건이 거짓이면 해당 오류로 거절한다 */
+type OperationalReason = 'REDIS_NOT_CONFIGURED' | 'REDIS_READ_FAILED' | 'REDIS_WRITE_FAILED'
+  | 'TEACHER_PASSWORD_NOT_CONFIGURED' | 'SESSION_WRITE_CONFLICT' | 'SESSION_INDEX_CONFLICT' | 'SESSION_ID_COLLISION';
+
+export class OperationalError extends GameError {
+  constructor(readonly reason: OperationalReason, code: 'SERVER_ERROR' | 'TEMPORARY_UNAVAILABLE' = 'SERVER_ERROR', message?: string) {
+    super(code, message);
+  }
+}
+
 export function ensure(condition: boolean, code: ErrorCode, message?: string): asserts condition {
   if (!condition) throw new GameError(code, message);
 }

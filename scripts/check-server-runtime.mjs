@@ -1,6 +1,3 @@
-// 서버 코드를 JavaScript로 바꾼 뒤 Node.js에서 실제로 불러와 요청 몇 개를 보내 본다.
-// Vercel 배포 환경처럼 "파일끼리 불러오는 경로"가 깨지지 않는지 확인하는 용도.
-// 사용법: npm run check:server
 import { execSync } from 'node:child_process';
 import { rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath, pathToFileURL } from 'node:url';

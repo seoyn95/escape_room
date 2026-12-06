@@ -1,4 +1,3 @@
-// 교사 확인 창 (Figma T-07, T-08). 브라우저 기본 확인 창 대신 화면 안 창을 쓴다.
 import type { PassReason } from '../../../shared/types';
 import { Button } from '../../components/Button';
 import { CardTitle } from '../../components/Card';

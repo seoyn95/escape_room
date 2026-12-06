@@ -1,5 +1,3 @@
-// 정답을 맞힌 쪽의 비밀번호 전달 화면 (Figma 2-13, 3-08, 5-07, 명세 S-06).
-// 맞힌 내용(병음 포함)과 큰 비밀번호를 보여 준다. 복사 버튼은 일부러 두지 않는다 (말로 전달하게).
 import type { RelaySolved } from '../../../shared/views';
 import { verbPhrase } from '../../../shared/vocabulary';
 import { Alert } from '../../components/Alert';

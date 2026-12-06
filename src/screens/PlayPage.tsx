@@ -1,5 +1,3 @@
-// /play/:sessionId  학생 게임 화면.
-// 전환 화면(탐험 시작, 열쇠 획득, 역할 교대 등)이 있으면 먼저 보여 주고, 아니면 대기실 또는 게임 화면을 보여 준다.
 import { useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { StatusScreen } from '../components/StatusScreen';
@@ -21,7 +19,6 @@ export function PlayPage() {
   const transitions = useTransitions(state?.room ?? null);
   const wasMember = useRef(false);
 
-  // 자리가 없으면 입장 화면으로. 게임 중에 자리가 없어졌다면(교사 회수) 안내를 함께 보낸다.
   useEffect(() => {
     if (!state) return;
     if (state.me) {

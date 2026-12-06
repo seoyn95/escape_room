@@ -1,6 +1,3 @@
-// Figma에서 내보낸 PNG 그림을 화면용 WebP로 줄여 public/images 에 저장한다.
-// 사용법: node scripts/optimize-images.mjs <PNG가 있는 폴더>
-// 배경 그림은 폭 780px(휴대폰 화면 390px의 2배), 작은 그림은 쓰는 크기에 맞춘다.
 import { mkdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

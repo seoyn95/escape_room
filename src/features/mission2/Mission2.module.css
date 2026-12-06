@@ -1,4 +1,3 @@
-/* 이동 기록 (B) */
 .scroll {
   width: 100%;
   max-width: 318px;
@@ -56,7 +55,6 @@
   color: var(--color-moss);
 }
 
-/* 제어 장치 (A) */
 .screen {
   list-style: none;
   margin: 0;

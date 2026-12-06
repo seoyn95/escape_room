@@ -1,4 +1,3 @@
-// 문제 데이터 검사 (명세 11.5절, 20.4절 C-01 ~ C-10)
 import { describe, expect, it } from 'vitest';
 import { GROUP_IDS } from '../../shared/constants';
 import { FIXTURES } from '../../server/content/fixtures';
@@ -29,7 +28,9 @@ describe('문제 데이터', () => {
 
     const g3 = getGroupContent('g3');
     expect(g3.m1Sentence.pinyin).toBe('Wǒmen qù hé biān wánr.');
-    expect(getGroupContent('g2').reviewMoveSentence.hanzi).toBe('我们骑自行车去吧。');
+    const g2 = getGroupContent('g2');
+    expect(g2.m3Messages[2].sentence.hanzi).toBe('我们骑自行车去吧。');
+    expect(g2.reviewMoveSentence.hanzi).toBe('我们骑自行车去吧。');
   });
 
   it('M2 정답 동사는 전동 이륜차를 뺀 세 교통수단의 순서와 일치한다', () => {
@@ -45,10 +46,20 @@ describe('문제 데이터', () => {
     }
   });
 
-  it('M3 정답은 장부 A 또는 B에 있고 3모둠은 B가 정답이다', () => {
-    const expected = { g1: 'B', g2: 'A', g3: 'B', g4: 'A', g5: 'B' };
+  it('모든 모둠의 M3 장부에 서로 다른 교통수단이 나오고 이동 단서는 정답과 일치한다', () => {
+    const expected = {
+      g1: { vehicles: ['bus', 'subway'], answer: 'B', message: '我们坐地铁去吧。' },
+      g2: { vehicles: ['bike', 'bus'], answer: 'A', message: '我们骑自行车去吧。' },
+      g3: { vehicles: ['subway', 'bus'], answer: 'B', message: '我们坐公交车去吧。' },
+      g4: { vehicles: ['subway', 'ebike'], answer: 'A', message: '我们坐地铁去吧。' },
+      g5: { vehicles: ['bike', 'ebike'], answer: 'B', message: '我们骑电动车去吧。' },
+    };
     for (const id of GROUP_IDS) {
-      expect(getGroupContent(id).m3Correct.id).toBe(expected[id]);
+      const content = getGroupContent(id);
+      expect(content.fixture.m3.map(({ id }) => id)).toEqual(['A', 'B']);
+      expect(content.fixture.m3.map(({ vehicle }) => vehicle)).toEqual(expected[id].vehicles);
+      expect(content.m3Correct.id).toBe(expected[id].answer);
+      expect(content.m3Messages[2].sentence.hanzi).toBe(expected[id].message);
     }
   });
 });

@@ -1,7 +1,3 @@
-// PASS 흐름 (Figma 4-01 ~ 4-06, 명세 S-11).
-// - PassConfirm: 상단 PASS 버튼을 누른 쪽의 확인 창
-// - PassWaiting: 요청한 쪽 화면 아래의 기다림 카드 (남은 시간 막대, 요청 취소)
-// - PassPartner: 상대 쪽 동의 창
 import type { Membership, RoomSharedView } from '../../../shared/views';
 import { Alert } from '../../components/Alert';
 import { Button } from '../../components/Button';

@@ -1,5 +1,3 @@
-// M2 A팀 제어 장치 (Figma 3-04 ~ 3-07, 명세 S-08).
-// 친구가 불러 주는 교통수단 순서대로 骑 또는 坐를 넣는다. 어느 칸이 틀렸는지는 알려 주지 않는다.
 import { useState } from 'react';
 import type { Verb } from '../../../shared/types';
 import { M2_VEHICLES, VERB_TEXT } from '../../../shared/vocabulary';

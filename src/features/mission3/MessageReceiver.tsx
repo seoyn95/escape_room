@@ -1,5 +1,3 @@
-// M3 A팀 비밀 메시지 (Figma 5-02, 5-03, 명세 S-09).
-// 수신기를 켜면 세 메시지가 한 번에 열린다. 해석은 보여 주지 않고, 음원이 없어 소리 버튼은 두지 않는다.
 import { Alert } from '../../components/Alert';
 import { Button } from '../../components/Button';
 import { Card, CardTitle } from '../../components/Card';

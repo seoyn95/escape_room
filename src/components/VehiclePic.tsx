@@ -1,4 +1,3 @@
-// 교통수단 그림. vehicles.webp 한 장을 4등분해서 필요한 칸만 보여 준다 (명세 17.4절).
 import type { VehicleId } from '../../shared/types';
 import { TOKENS } from '../../shared/vocabulary';
 import { PICTURES } from '../content/images';

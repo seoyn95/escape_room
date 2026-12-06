@@ -1,4 +1,3 @@
-// 공통 어휘 사전 (명세 11.1절). 단어 자체는 비밀이 아니다.
 import type { ActionId, PlaceId, TokenId, Verb, VehicleId, WeatherLevel } from './types';
 
 export type TokenCategory = 'place' | 'action' | 'vehicle';
@@ -29,7 +28,6 @@ export const VERB_TEXT: Record<Verb, { hanzi: string; pinyin: string }> = {
   SIT: { hanzi: '坐', pinyin: 'zuò' },
 };
 
-/** 장부(M3)에 쓰는 한국어 표현 */
 export const PLACE_ACTION_LABEL: Record<PlaceId, { place: string; action: string; actionId: ActionId }> = {
   park: { place: '공원', action: '축구하기', actionId: 'soccer' },
   library: { place: '도서관', action: '책 빌리기', actionId: 'borrow' },
@@ -48,7 +46,6 @@ export interface Sentence {
   pinyin: string;
 }
 
-/** 我们去 + 장소 + 할 일。 */
 export function goSentence(place: PlaceId, action: ActionId): Sentence {
   return {
     hanzi: `我们去${TOKENS[place].hanzi}${TOKENS[action].hanzi}。`,
@@ -56,7 +53,6 @@ export function goSentence(place: PlaceId, action: ActionId): Sentence {
   };
 }
 
-/** 我们 + 骑/坐 + 교통수단 + 去吧。 */
 export function rideSentence(verb: Verb, vehicle: VehicleId): Sentence {
   return {
     hanzi: `我们${VERB_TEXT[verb].hanzi}${TOKENS[vehicle].hanzi}去吧。`,
@@ -64,7 +60,6 @@ export function rideSentence(verb: Verb, vehicle: VehicleId): Sentence {
   };
 }
 
-/** 骑自行车 같은 짧은 표현 */
 export function verbPhrase(verb: Verb, vehicle: VehicleId): Sentence {
   return {
     hanzi: `${VERB_TEXT[verb].hanzi}${TOKENS[vehicle].hanzi}`,

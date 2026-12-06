@@ -1,4 +1,3 @@
-// 관제판의 모둠 카드 (Figma T-04, T-05). 조작 버튼은 상황에 맞을 때만 보인다 (명세 S-18 v1.1).
 import type { Role, SessionStatus } from '../../../shared/types';
 import type { TeacherRoomView } from '../../../shared/views';
 import { Button } from '../../components/Button';

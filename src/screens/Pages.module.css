@@ -1,12 +1,11 @@
-/* 프로젝터 화면 (Figma T-03) */
 .present {
   position: relative;
   min-height: 100dvh;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 40px;
+  grid-template-columns: minmax(0, 1fr) min(46vw, max(350px, calc(92dvh - 120px)), 960px);
+  gap: clamp(24px, 2vw, 40px);
   align-items: center;
-  padding: 48px 60px;
+  padding: clamp(16px, 4dvh, 44px) clamp(20px, 3vw, 60px);
   background-size: cover;
   background-position: center;
 }
@@ -77,11 +76,18 @@
 }
 
 .presentQr {
-  padding: 32px;
+  min-width: 0;
+  padding: clamp(12px, 1.65vw, 32px);
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 16px;
+  text-align: center;
+}
+
+.presentQr img {
+  display: block;
+  width: 100%;
+  image-rendering: pixelated;
 }
 
 .presentQrTitle {
@@ -93,8 +99,17 @@
 
 @media (max-width: 1000px) {
   .present {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     padding: 20px;
+  }
+
+  .presentCard {
+    padding: clamp(20px, 4vw, 40px);
+  }
+
+  .presentQr {
+    width: min(100%, 720px);
+    justify-self: center;
   }
 
   .presentTitle {

@@ -1,5 +1,3 @@
-// 알림 띠 (Figma UI/알림 띠): 오류(빨강 !), 성공(초록 ✓), 정보(크림 i).
-// 오류는 나타날 때 좌우로 흔들린다 (명세 9.4절).
 import type { ReactNode } from 'react';
 import styles from './Alert.module.css';
 

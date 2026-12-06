@@ -1,5 +1,3 @@
-// 장부 기록 카드 한 장 (Figma 5-04 ~ 5-07): 기록 이름, 번호, 날씨, 약속, 이동(교통수단 그림).
-// 세 카드는 모양과 색이 모두 같다. 날씨는 글로만 구분한다 (명세 8.3절).
 import type { LedgerRecordView } from '../../../shared/views';
 import { PLACE_ACTION_LABEL, TOKENS, WEATHER_LABEL } from '../../../shared/vocabulary';
 import { VehiclePic } from '../../components/VehiclePic';

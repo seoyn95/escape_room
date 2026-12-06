@@ -1,4 +1,3 @@
-// /teacher/:sessionId  교사 수업 관제 (T-04 ~ T-09). 2초마다 모둠 상태를 새로 가져온다.
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Dashboard } from '../features/teacher/Dashboard';

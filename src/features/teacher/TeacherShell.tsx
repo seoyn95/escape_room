@@ -1,4 +1,3 @@
-// 교사 화면 틀 (Figma T-02 ~ T-09): 위쪽 머리글(로고, 화면 제목, 오른쪽 버튼) + 본문.
 import type { ReactNode } from 'react';
 import { PICTURES } from '../../content/images';
 import { GAME_TITLE } from '../../content/labels';
@@ -31,7 +30,6 @@ export function TeacherShell({ title, sub, right, children }: TeacherShellProps)
   );
 }
 
-/** 요약 숫자 카드 (남은 시간, 탈출 성공 등) */
 export function StatCard({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
     <section className={`${styles.stat} rise-in`} aria-label={label}>

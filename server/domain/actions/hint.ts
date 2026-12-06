@@ -1,4 +1,3 @@
-// 힌트 열기. 두 번 이상 틀린 사람만 열 수 있고, 정답을 알려 주지는 않는다 (명세 F-24).
 import type { ActionResult } from '../../../shared/api.js';
 import { GAME_RULES } from '../../../shared/constants.js';
 import { ensure } from '../errors.js';

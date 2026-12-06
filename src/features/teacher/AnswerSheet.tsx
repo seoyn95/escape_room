@@ -1,4 +1,3 @@
-// 모둠 정답표 (Figma T-06). 프로젝터 화면에는 절대 띄우지 않는다.
 import type { TeacherAnswerView } from '../../../shared/views';
 import { verbPhrase } from '../../../shared/vocabulary';
 import { Chip } from '../../components/Chip';

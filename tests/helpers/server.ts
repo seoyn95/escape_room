@@ -1,4 +1,3 @@
-// 테스트용 가짜 서버: 실제 라우터를 메모리 저장소와 조절 가능한 시계로 실행한다.
 import type { ApiResponse, StudentAction } from '../../shared/api';
 import { GAME_RULES } from '../../shared/constants';
 import type { StudentState } from '../../shared/views';
@@ -9,7 +8,6 @@ import { handleStudentRequest } from '../../server/http/studentRouter';
 import { handleTeacherRequest } from '../../server/http/teacherRouter';
 import { DEV_DEFAULT_PASSWORD } from '../../server/auth/teacherAuth';
 
-/** 읽기와 쓰기 사이에 무작위로 잠깐 멈춰서, 동시 요청이 서로 끼어드는 상황을 만든다 */
 export class SlowStore implements KeyValueStore {
   constructor(private readonly inner: KeyValueStore) {}
   private pause() {
@@ -55,7 +53,6 @@ export type TestServer = ReturnType<typeof createTestServer>;
 let idCounter = 0;
 export const newRequestId = () => `test-req-${++idCounter}-${Math.random().toString(36).slice(2, 8)}`;
 
-/** 학생 기기 토큰 (20자 이상) */
 export const studentToken = (name: string) => `device-token-${name}-0000000000`;
 
 export async function teacherLogin(server: TestServer): Promise<string> {
@@ -76,7 +73,6 @@ export async function createSession(server: TestServer, teacherToken: string, gr
   return result.body.data.sessionId;
 }
 
-/** 학생 한 명을 흉내 내는 도우미 */
 export function studentClient(server: TestServer, name: string, sessionId: string) {
   const token = studentToken(name);
   let epoch = 1;

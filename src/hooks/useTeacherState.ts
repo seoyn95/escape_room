@@ -1,4 +1,3 @@
-// 교사 관제 상태를 2초마다 가져온다.
 import { useCallback } from 'react';
 import type { TeacherSessionView } from '../../shared/views';
 import { teacherApi } from '../lib/teacherApi';

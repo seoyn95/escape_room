@@ -1,4 +1,3 @@
-// 서버 마감 시각까지 남은 초. 0.25초마다 다시 계산한다.
 import { useEffect, useState } from 'react';
 import { serverNow } from '../lib/serverClock';
 
@@ -14,7 +13,6 @@ export function useCountdown(deadlineAt: number | null): number | null {
   return Math.max(0, Math.ceil((deadlineAt - now) / 1000));
 }
 
-/** 222 → "03:42" */
 export function formatSeconds(totalSeconds: number): string {
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;

@@ -1,5 +1,3 @@
-// 게임 진행 화면: 상단 정보판을 만들어 내려 주고, 서버가 정해 준 화면(screen)을 보여 준다.
-// PASS 확인 창, 기다림 카드, 상대 동의 창, 알림(토스트), 다시 연결 안내도 여기서 띄운다.
 import { Fragment, useEffect, useRef, useState } from 'react';
 import type { Membership, RoleView, RoomSharedView, StudentState } from '../../../shared/views';
 import type { SendAction } from '../../hooks/useGameActions';
@@ -35,7 +33,6 @@ export function GameScreen({ state, room, view, me, send, connection }: GameScre
 
   usePassCancelledNotice(room, me, setToast);
 
-  // 상단 PASS 버튼 (명세 9.3절): 쓸 수 있으면 확인 창, 아니면 안내만
   const onPass = () => {
     if (!playing) return;
     if (room.passUsed) setToast('PASS는 이미 썼어요. 마지막 문제는 함께 끝까지 풀어요!');
@@ -61,7 +58,6 @@ export function GameScreen({ state, room, view, me, send, connection }: GameScre
   );
 }
 
-/** 내가 보낸 PASS 요청이 받아들여지지 않고 사라지면 안내한다 (Figma 4-05) */
 function usePassCancelledNotice(room: RoomSharedView, me: Membership, show: (text: string) => void) {
   const previous = useRef(room);
   useEffect(() => {

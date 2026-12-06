@@ -1,4 +1,3 @@
-// 서버에 요청 보내기. 네트워크가 끊겨도 앱이 멈추지 않도록 항상 정해진 모양으로 돌려준다.
 import type { ApiError, ApiResponse } from '../../shared/api';
 import { recordServerTime } from './serverClock';
 

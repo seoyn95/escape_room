@@ -1,4 +1,3 @@
-// 개발과 테스트용 저장소. 컴퓨터 메모리에만 저장하므로 서버를 끄면 사라진다.
 import type { KeyValueStore } from './keyValueStore.js';
 
 interface Entry {

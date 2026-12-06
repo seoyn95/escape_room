@@ -1,4 +1,3 @@
-// 연결이 끊겼을 때 기존 화면 위에 띄우는 안내 (Figma 6-05, 명세 S-15).
 import { Card, CardTitle } from '../../components/Card';
 import { ModalIcon } from '../../components/Modal';
 import styles from './ReconnectOverlay.module.css';

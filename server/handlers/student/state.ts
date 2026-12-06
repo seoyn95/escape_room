@@ -1,4 +1,3 @@
-// 학생 화면이 1초마다 가져가는 최신 상태. 이 요청이 "접속 중" 신호도 겸한다.
 import { findMember } from '../../domain/membership.js';
 import { markOnline, readOnline, type RepoDeps } from '../../db/sessionRepository.js';
 import { okResponse } from '../../http/response.js';

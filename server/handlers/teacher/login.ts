@@ -1,4 +1,3 @@
-// 교사 로그인 (S-16). 비밀번호가 틀리면 잠깐 기다렸다가 거절한다 (무작위 대입 늦추기).
 import { createTeacherToken, isTeacherPassword } from '../../auth/teacherAuth.js';
 import { GameError } from '../../domain/errors.js';
 import type { RepoDeps } from '../../db/sessionRepository.js';

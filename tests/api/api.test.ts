@@ -1,4 +1,3 @@
-// 서버 요청 통합 테스트 (명세 20.2절 I-xx). 실제 라우터와 처리기를 메모리 저장소로 실행한다.
 import { describe, expect, it } from 'vitest';
 import type { StudentState, TeacherSessionView } from '../../shared/views';
 import {
@@ -46,7 +45,6 @@ describe('인증', () => {
     const token = await teacherLogin(server);
     const forged = token.slice(0, -2) + (token.endsWith('AA') ? 'BB' : 'AA');
     expect((await server.teacher(forged, { op: 'listSessions' })).status).toBe(401);
-    // 학생 토큰으로 교사 기능 호출
     expect((await server.teacher(studentToken('x'), { op: 'listSessions' })).status).toBe(401);
   });
 
@@ -138,7 +136,6 @@ describe('게임 전체 흐름 (E-01 ~ E-06을 서버 수준에서)', () => {
     await a.act({ type: 'DISCOVER_OBJECT', objectId: 'plant' });
     const correct = await b.act({ type: 'SUBMIT_PUZZLE', answer: { kind: 'M1', tokens: ['park', 'soccer'] } });
     expect(correct.body.ok && correct.body.data.outcome).toBe('CORRECT');
-    // 응답 본문에는 비밀번호가 없다 (명세 15.3절)
     expect(JSON.stringify(correct.body)).not.toContain('318');
     await snap();
     expect(seenByB.at(-1)?.view).toMatchObject({ screen: 'RELAY', code: '318' });
@@ -160,7 +157,6 @@ describe('게임 전체 흐름 (E-01 ~ E-06을 서버 수준에서)', () => {
     expect(seenByA.at(-1)?.room?.status).toBe('SUCCESS');
     expect(seenByB.at(-1)?.view?.screen).toBe('RESULT');
 
-    // 잠금 역할이었던 때의 화면에는 해당 비밀번호가 없어야 한다
     for (const state of seenByA) {
       if (state.room?.mission === 'M1') expect(JSON.stringify(state)).not.toContain('"318"');
     }
@@ -186,7 +182,6 @@ describe('게임 전체 흐름 (E-01 ~ E-06을 서버 수준에서)', () => {
     await a.act({ type: 'DISCOVER_OBJECT', objectId: 'bag' });
     await a.act({ type: 'DISCOVER_OBJECT', objectId: 'plant' });
     await b.act({ type: 'SUBMIT_PUZZLE', answer: { kind: 'M1', tokens: ['park', 'soccer'] } });
-    // 실제 기기처럼 처음 만든 요청을 글자 하나 바꾸지 않고 두 번 보낸다
     const before = await a.state();
     const body = {
       op: 'action',

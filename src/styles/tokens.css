@@ -1,4 +1,3 @@
-/* 색깔과 크기 기준값. Figma 최종 디자인 값 (명세 9.1절 v1.1). */
 :root {
   --color-cream: #fff9ed;
   --color-beige: #f7f0df;
@@ -23,7 +22,6 @@
   --color-place-hint: #cfe8fa;
   --color-action-hint: #ffd9a6;
 
-  /* 칩과 알림 색 */
   --chip-green-bg: #e3e8d6;
   --chip-green-fg: #435c40;
   --chip-beige-bg: #f7f0df;

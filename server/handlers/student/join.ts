@@ -1,4 +1,3 @@
-// 모둠과 A/B 자리에 앉기 (S-01).
 import type { GroupId, Role } from '../../../shared/types.js';
 import { joinSlot } from '../../domain/membership.js';
 import { applyTimeouts } from '../../domain/progress.js';

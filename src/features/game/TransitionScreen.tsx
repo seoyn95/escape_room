@@ -1,4 +1,3 @@
-// 전환 화면 (Figma 1-06, 2-16, 3-01, 3-11, 3-12, 4-04, 5-01, 5-10).
 import { Button } from '../../components/Button';
 import { Card, CardTitle } from '../../components/Card';
 import { Chip } from '../../components/Chip';

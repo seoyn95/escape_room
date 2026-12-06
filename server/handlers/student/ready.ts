@@ -1,4 +1,3 @@
-// 준비 완료 / 준비 취소 (S-02).
 import { setReady } from '../../domain/membership.js';
 import { applyTimeouts } from '../../domain/progress.js';
 import { mutateSession, type RepoDeps } from '../../db/sessionRepository.js';

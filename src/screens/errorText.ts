@@ -1,4 +1,3 @@
-// 학생 화면을 더 진행할 수 없는 오류인지 판단한다 (명세 S-15).
 import type { ApiError } from '../../shared/api';
 
 export function isFatalSessionError(error: ApiError['error'] | null): boolean {

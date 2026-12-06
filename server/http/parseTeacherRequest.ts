@@ -1,4 +1,3 @@
-// 교사 요청 본문을 검사해서 정해진 모양(TeacherRequest)으로 바꾼다.
 import type { TeacherRequest } from '../../shared/api.js';
 import { ACTIVITY_DURATIONS_SEC, GAME_RULES, GROUP_IDS, ROLES } from '../../shared/constants.js';
 import { GameError } from '../domain/errors.js';
@@ -9,6 +8,7 @@ const OPS = [
   'listSessions',
   'createSession',
   'state',
+  'analytics',
   'startAll',
   'startGroup',
   'forcePass',
@@ -18,7 +18,6 @@ const OPS = [
   'deleteSession',
 ] as const;
 
-/** 교사 요청에 올 수 있는 모든 칸 이름 */
 const ALL_KEYS = ['op', 'password', 'title', 'groupCount', 'durationSec', 'requestId', 'sessionId', 'groupId', 'reason', 'role', 'confirm'];
 
 export function parseTeacherRequest(body: unknown): TeacherRequest {
@@ -49,7 +48,8 @@ export function parseTeacherRequest(body: unknown): TeacherRequest {
         requestId: requestId(f),
       };
     }
-    case 'state': {
+    case 'state':
+    case 'analytics': {
       const f = pick(['sessionId']);
       return { op, sessionId: sessionId(f) };
     }

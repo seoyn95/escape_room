@@ -1,5 +1,3 @@
-// 상단 정보판 (Figma UI/상단 정보판, 명세 9.3절).
-// 왼쪽: 모둠과 팀, 미션 이름, 친구 연결. 가운데: 남은 시간, 열쇠. 오른쪽: PASS 버튼.
 import { groupNumber } from '../../../shared/constants';
 import type { Membership, RoomSharedView } from '../../../shared/views';
 import { KeyCount } from '../../components/KeyCount';
@@ -52,7 +50,6 @@ export function Hud({ room, me, connection, onPass }: HudProps) {
   );
 }
 
-/** 화면 읽기 도구에는 30초, 10초, 종료 때만 알린다 (매초 읽지 않음) */
 function TimerAnnouncer({ remaining }: { remaining: number | null }) {
   let text = '';
   if (remaining !== null && remaining <= 30 && remaining > 25) text = '30초 남았어요.';

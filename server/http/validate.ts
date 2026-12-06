@@ -1,4 +1,3 @@
-// 요청 값 검사 도구. 정해진 칸만 허용하고, 모양이 틀리면 INVALID_INPUT으로 거절한다 (명세 15.1절).
 import { GameError } from '../domain/errors.js';
 
 export type Fields = Record<string, unknown>;
@@ -10,7 +9,6 @@ function invalid(field: string): never {
   throw new GameError('INVALID_INPUT', `요청 값이 올바르지 않아요 (${field}).`);
 }
 
-/** 객체인지, 허용된 칸만 있는지 확인한다 */
 export function asObject(value: unknown, allowedKeys: string[], field = 'body'): Fields {
   if (typeof value !== 'object' || value === null || Array.isArray(value)) invalid(field);
   for (const key of Object.keys(value)) {
@@ -44,7 +42,6 @@ export function readOneOf<T extends string>(fields: Fields, key: string, options
   return value as T;
 }
 
-/** 정해진 값들로만 이루어진 배열 (길이 검사는 게임 규칙에서 한다) */
 export function readArrayOf<T extends string>(fields: Fields, key: string, options: readonly T[], maxLength: number): T[] {
   const value = fields[key];
   if (!Array.isArray(value) || value.length > maxLength) invalid(key);

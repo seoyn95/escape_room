@@ -1,5 +1,3 @@
-// 빌드한 화면 파일(dist)에 서버 전용 정답 데이터가 섞여 들어가지 않았는지 검사한다 (명세 I-21).
-// 사용법: npm run build 뒤에 npm run check:bundle
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -7,7 +5,6 @@ import { fileURLToPath } from 'node:url';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const dist = join(root, 'dist');
 
-// 서버 정답 파일에만 있는 표시와 칸 이름들
 const FORBIDDEN = ['SERVER_ONLY_CONTENT_DO_NOT_SHIP', 'placeObject', 'actionObject', 'm3Correct', 'TEACHER_PASSWORD', 'UPSTASH_REDIS'];
 
 function listFiles(dir) {

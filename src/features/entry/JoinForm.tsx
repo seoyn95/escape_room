@@ -1,5 +1,3 @@
-// 입장: 모둠과 A팀/B팀 고르기 (Figma 1-01, 1-02, 명세 S-01).
-// 친구가 이미 고른 팀은 "친구가 사용 중"으로 잠긴다.
 import { useState } from 'react';
 import { groupNumber } from '../../../shared/constants';
 import type { GroupId, Role } from '../../../shared/types';

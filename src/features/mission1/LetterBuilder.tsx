@@ -1,6 +1,3 @@
-// M1 B팀 편지 복원 (Figma 2-07 ~ 2-12, 명세 S-04).
-// 친구가 말해 준 두 단어를 "我们去 [ ] [ ] 。" 빈칸에 순서대로 놓는다.
-// 첫 번째로 누른 카드가 1번 빈칸, 두 번째가 2번 빈칸. 빈칸을 누르면 그 카드가 빠진다.
 import { useState } from 'react';
 import type { TokenId } from '../../../shared/types';
 import type { CandidateView } from '../../../shared/views';
@@ -34,8 +31,9 @@ export function LetterBuilder({ view, send }: ScreenProps<'M1_BUILD'>) {
     const pair = PLACE_ACTION_PAIRS.find(([place, { actionId }]) => candidate.id === place || candidate.id === actionId);
     const key = pair?.[0] ?? candidate.id;
     const group = wordGroups.get(key);
-    if (group) group.push(candidate);
-    else wordGroups.set(key, [candidate]);
+    if (!group) wordGroups.set(key, [candidate]);
+    else if (candidate.id === 'soccer') group.unshift(candidate);
+    else group.push(candidate);
   }
 
   return (
@@ -47,7 +45,6 @@ export function LetterBuilder({ view, send }: ScreenProps<'M1_BUILD'>) {
             我们去
           </span>
           <Blank index={0} token={picked[0]} onRemove={removeAt} />
-          {/* 마침표가 혼자 다음 줄로 넘어가지 않도록 두 번째 빈칸과 묶는다 */}
           <span className={styles.keepTogether}>
             <Blank index={1} token={picked[1]} onRemove={removeAt} />
             <span lang="zh-Hans" className={styles.fixed}>
@@ -97,7 +94,6 @@ export function LetterBuilder({ view, send }: ScreenProps<'M1_BUILD'>) {
   );
 }
 
-/** 지금 상황에 맞는 안내 하나 (Figma 2-07 ~ 2-11) */
 function StatusAlert({ gateOpen, cluesFound, count, feedback }: { gateOpen: boolean; cluesFound: number; count: number; feedback: ReturnType<typeof useActionRunner>['feedback'] }) {
   if (feedback) return <Alert kind={feedback.tone === 'error' ? 'error' : 'success'}>{feedback.text}</Alert>;
   if (!gateOpen) return <Alert kind="info">친구가 단서를 찾고 있어요 ({cluesFound}/2). 친구의 말을 잘 들어요.</Alert>;
@@ -106,7 +102,6 @@ function StatusAlert({ gateOpen, cluesFound, count, feedback }: { gateOpen: bool
   return <Alert kind="info">친구가 단서를 모두 찾았어요. 들은 순서대로 카드를 골라요.</Alert>;
 }
 
-/** 편지의 빈칸 하나. 카드가 들어 있으면 눌러서 뺄 수 있다. */
 function Blank({ index, token, onRemove }: { index: number; token: TokenId | undefined; onRemove: (index: number) => void }) {
   return (
     <button

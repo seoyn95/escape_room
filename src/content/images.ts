@@ -1,4 +1,3 @@
-// 화면에 쓰는 그림 파일 (public/images, 명세 17.4절). Figma 일러스트를 WebP로 줄인 것이다.
 
 export const SCENES = {
   entrance: '/images/entrance.webp',
@@ -29,5 +28,4 @@ export const PICTURES = {
   key: '/images/key.webp',
 } as const;
 
-/** 배경 그림의 가로:세로 비율 (모두 941 x 1672 원본) */
 export const SCENE_ASPECT = 941 / 1672;

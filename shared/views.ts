@@ -1,4 +1,3 @@
-// 서버가 화면에 보내 주는 정보의 모양. 역할마다 볼 수 있는 것만 담긴다 (명세 13.4절).
 import type {
   EndReason,
   GroupId,
@@ -18,7 +17,6 @@ import type {
 } from './types';
 import type { Sentence } from './vocabulary';
 
-// ---------- 학생 화면 ----------
 
 export interface PassRequestView {
   id: string;
@@ -26,7 +24,6 @@ export interface PassRequestView {
   expiresAt: number;
 }
 
-/** 모둠 두 역할이 똑같이 보는 정보 */
 export interface RoomSharedView {
   revision: number;
   status: RoomStatus;
@@ -54,7 +51,6 @@ export interface ObjectView {
 
 export interface CandidateView {
   id: TokenId;
-  /** 힌트를 연 뒤에만 채워진다 */
   category: 'place' | 'action' | null;
 }
 
@@ -71,9 +67,7 @@ export interface MessageView {
   sentence: Sentence;
 }
 
-/** 문제를 푸는 쪽이 공통으로 갖는 정보 */
 export interface PuzzleStatus {
-  /** 상대가 준비를 마쳐 제출할 수 있는가 */
   gateOpen: boolean;
   attempts: number;
   hintAvailable: boolean;
@@ -99,7 +93,6 @@ export type RelaySolved =
 
 export interface ReviewSentence {
   sentence: Sentence;
-  /** 이 문장이 나온 미션과 그 미션의 결과 */
   mission: MissionId;
   missionStatus: MissionStatus;
 }
@@ -128,13 +121,11 @@ export interface EntryState {
   me: Membership | null;
 }
 
-// ---------- 교사 화면 ----------
 
 export interface TeacherSlotView {
   joined: boolean;
   ready: boolean;
   online: boolean;
-  /** 마지막 신호 뒤 지난 초. 한 번도 신호가 없었으면 null (명세 26.5절) */
   lastSeenAgoSec: number | null;
 }
 
@@ -164,7 +155,6 @@ export interface TeacherRoomView {
   endReason: EndReason | null;
   slots: Record<Role, TeacherSlotView>;
   missions: Record<MissionId, TeacherMissionView>;
-  /** 서버가 실제로 아는 진행 정보 (명세 10.0절, 26.5절) */
   cluesFound: number;
   recordOpened: boolean;
   messagesOpened: boolean;

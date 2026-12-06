@@ -1,4 +1,3 @@
-// 준비 대기 (Figma 1-04, 1-05, 명세 S-02): 두 화면이 모두 준비를 누르고, 선생님이 시작하면 게임이 시작된다.
 import { useState } from 'react';
 import type { ApiResponse } from '../../../shared/api';
 import { groupNumber } from '../../../shared/constants';

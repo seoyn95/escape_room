@@ -1,4 +1,3 @@
-// 교사 진행 조작: 전체 시작, 모둠 시작, 강제 PASS, 잠금 보조, 자리 회수, 수업 종료.
 import type { TeacherRequest } from '../../../shared/api.js';
 import { applyTimeouts } from '../../domain/progress.js';
 import { assistLock, endSession, forcePass, revokeSlot, startAll, startGroup } from '../../domain/teacherActions.js';
@@ -26,7 +25,7 @@ export async function handleControl(deps: RepoDeps, request: ControlRequest): Pr
         assistLock(doc, request.groupId, now);
         return { done: true };
       case 'revokeSlot':
-        revokeSlot(doc, request.groupId, request.role);
+        revokeSlot(doc, request.groupId, request.role, now);
         return { done: true };
       case 'endSession':
         endSession(doc, now);

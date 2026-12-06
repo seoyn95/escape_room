@@ -1,4 +1,3 @@
-// 열쇠 그림 2개(얻지 않은 열쇠는 흐리게)와 n/2 글자.
 import { PICTURES } from '../content/images';
 import styles from './KeyCount.module.css';
 

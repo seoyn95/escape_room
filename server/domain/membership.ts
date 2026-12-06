@@ -1,5 +1,6 @@
-// 학생의 모둠/역할 찾기, 입장, 나가기, 준비 (명세 S-01, S-02, 14.2절).
+import { createHash } from 'node:crypto';
 import { groupNumber } from '../../shared/constants.js';
+import type { EntryEventKind } from '../../shared/sessionAnalytics.js';
 import type { GroupId, Role } from '../../shared/types.js';
 import { ensure } from './errors.js';
 import { listRooms, touch, type RoomState, type SessionDoc } from './model.js';
@@ -12,7 +13,6 @@ export interface FoundMember {
   epoch: number;
 }
 
-/** 이 학생(uid)이 앉아 있는 모둠과 역할. 없으면 null. */
 export function findMember(doc: SessionDoc, uid: string): FoundMember | null {
   for (const room of listRooms(doc)) {
     for (const role of ['A', 'B'] as const) {
@@ -27,12 +27,34 @@ export interface JoinResult {
   groupId: GroupId;
   role: Role;
   epoch: number;
-  /** 이미 앉아 있던 자리로 돌아간 경우 true */
   restored: boolean;
 }
 
+const MAX_ENTRY_EVENTS_PER_ROOM = 100;
+const MAX_TRACKED_DEVICES = 1000;
+
+function recordEntryEvent(room: RoomState, role: Role, kind: EntryEventKind, at: number): void {
+  const events = (room.entryEvents ??= []);
+  if (events.length === MAX_ENTRY_EVENTS_PER_ROOM) events.shift();
+  events.push({ role, kind, at });
+}
+
+function deviceKey(doc: SessionDoc, uid: string): string {
+  return createHash('sha256').update(doc.sessionId + ':' + uid).digest('base64url');
+}
+
+export function readParticipation(doc: SessionDoc): NonNullable<SessionDoc['participation']> {
+  if (doc.participation) return doc.participation;
+  const deviceKeys = new Set<string>();
+  for (const room of listRooms(doc)) {
+    for (const member of Object.values(room.members)) {
+      if (member) deviceKeys.add(deviceKey(doc, member.uid));
+    }
+  }
+  return { deviceKeys: [...deviceKeys], partial: true };
+}
+
 export function joinSlot(doc: SessionDoc, uid: string, groupId: GroupId, role: Role, now: number): JoinResult {
-  // 이미 다른 자리에 앉아 있으면 그 자리로 돌려보낸다 (한 사람이 두 자리를 차지할 수 없음).
   const existing = findMember(doc, uid);
   if (existing) {
     return { groupId: existing.room.groupId, role: existing.role, epoch: existing.epoch, restored: true };
@@ -48,16 +70,29 @@ export function joinSlot(doc: SessionDoc, uid: string, groupId: GroupId, role: R
   room.slotEpoch[role] += 1;
   const epoch = room.slotEpoch[role];
   room.members[role] = { uid, ready: false, epoch, joinedAt: now };
+  const participation = (doc.participation ??= readParticipation(doc));
+  const key = deviceKey(doc, uid);
+  if (!participation.deviceKeys.includes(key)) {
+    if (participation.deviceKeys.length < MAX_TRACKED_DEVICES) participation.deviceKeys.push(key);
+    else participation.partial = true;
+  }
+  recordEntryEvent(room, role, 'JOIN', now);
   touch(doc, room);
   return { groupId, role, epoch, restored: false };
 }
 
-export function leaveSlot(doc: SessionDoc, uid: string, epoch: number): void {
+export function leaveSlot(doc: SessionDoc, uid: string, epoch: number, now: number): void {
   const found = requireMember(doc, uid, epoch);
   ensure(found.room.status === 'LOBBY', 'GAME_TERMINAL', '게임이 시작된 뒤에는 나갈 수 없어요. 선생님에게 말해 주세요.');
-  found.room.members[found.role] = null;
-  found.room.slotEpoch[found.role] += 1;
-  touch(doc, found.room);
+  clearSlot(doc, found.room, found.role, 'LEAVE', now);
+}
+
+export function clearSlot(doc: SessionDoc, room: RoomState, role: Role, kind: 'LEAVE' | 'REVOKE', now: number): void {
+  doc.participation ??= readParticipation(doc);
+  room.members[role] = null;
+  room.slotEpoch[role] += 1;
+  recordEntryEvent(room, role, kind, now);
+  touch(doc, room);
 }
 
 export function setReady(doc: SessionDoc, uid: string, epoch: number, ready: boolean): void {
@@ -70,7 +105,6 @@ export function setReady(doc: SessionDoc, uid: string, epoch: number, ready: boo
   }
 }
 
-/** 자리에 앉아 있고, 자리 번호표(epoch)도 맞는 학생만 통과 */
 export function requireMember(doc: SessionDoc, uid: string, epoch: number): FoundMember {
   const found = findMember(doc, uid);
   ensure(found !== null, 'FORBIDDEN');

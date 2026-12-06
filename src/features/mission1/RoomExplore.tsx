@@ -1,6 +1,3 @@
-// M1 A팀 (Figma 2-01 ~ 2-06, 명세 S-03).
-// 방 화면: 그림 위 조사 지점 + 아래 사물 목록 + 단서 보관함.
-// 사물을 누르면 그 사물 그림 화면으로 바뀌고, "방으로 돌아가기"로 돌아온다.
 import { useEffect, useState } from 'react';
 import type { ObjectId } from '../../../shared/types';
 import type { ObjectView } from '../../../shared/views';
@@ -27,6 +24,7 @@ export function RoomExplore({ view, send }: ScreenProps<'M1_EXPLORE'>) {
   const allFound = view.cluesFound === 2;
   const guide = allFound ? 'allFound' : 'explore';
   const showGuide = viewing === null && dismissedGuide !== guide;
+  const searchableObjects = view.objects.filter((object) => object.id !== 'chest');
 
   useEffect(() => {
     if (!showGuide) return;
@@ -35,21 +33,20 @@ export function RoomExplore({ view, send }: ScreenProps<'M1_EXPLORE'>) {
   }, [guide, showGuide]);
 
   const open = async (id: ObjectId) => {
-    if (pending) return;
+    const object = searchableObjects.find((o) => o.id === id);
+    if (pending || !object) return;
     setViewing(id);
-    const object = view.objects.find((o) => o.id === id);
-    // 상자는 단서가 없는 잠금장치라 서버에 묻지 않는다. 이미 조사한 사물도 다시 묻지 않는다.
-    if (id !== 'chest' && !object?.examined) await run({ type: 'DISCOVER_OBJECT', objectId: id });
+    if (!object.examined) await run({ type: 'DISCOVER_OBJECT', objectId: id });
   };
 
-  if (viewing) {
-    const object = view.objects.find((o) => o.id === viewing)!;
-    return <ObjectScene object={object} cluesFound={view.cluesFound} pending={pending} feedback={feedback} onBack={() => setViewing(null)} />;
+  const viewedObject = searchableObjects.find((o) => o.id === viewing);
+  if (viewedObject) {
+    return <ObjectScene object={viewedObject} cluesFound={view.cluesFound} pending={pending} feedback={feedback} onBack={() => setViewing(null)} />;
   }
 
   return (
     <GameScene bg="room">
-      <Hotspots objects={view.objects} onOpen={open} />
+      <Hotspots objects={searchableObjects} onOpen={open} />
       <SceneSpacer min={340} />
       {showGuide && (
         allFound ? (
@@ -59,30 +56,24 @@ export function RoomExplore({ view, send }: ScreenProps<'M1_EXPLORE'>) {
         )
       )}
       <div className={styles.list} role="group" aria-label="사물 목록 (그림이 안 보일 때)">
-        {view.objects.map((o) => (
+        {searchableObjects.map((o) => (
           <Button key={o.id} variant="secondary" size="small" onClick={() => open(o.id)}>
             {OBJECT_LABELS[o.id].name}
-            {o.examined && o.id !== 'chest' ? ' ✓' : ''}
+            {o.examined ? ' ✓' : ''}
           </Button>
         ))}
       </div>
-      <ClueBox objects={view.objects} cluesFound={view.cluesFound} />
-      {allFound && (
-        <Button wide disabled>
-          상자 열기 (친구가 편지를 복원하면 열려요)
-        </Button>
-      )}
+      <ClueBox objects={searchableObjects} cluesFound={view.cluesFound} />
     </GameScene>
   );
 }
 
-/** 방 그림 위 조사 지점. 그림 속 물건 자리에 맞춰 놓는다 */
 function Hotspots({ objects, onOpen }: { objects: ObjectView[]; onOpen: (id: ObjectId) => void }) {
   const { ref, rect } = useCoverRect<HTMLDivElement>(SCENE_ASPECT);
   return (
     <div ref={ref} className={styles.layer} role="group" aria-label="방 그림">
       {rect &&
-        objects.filter((o) => o.id !== 'chest').map((o, i) => {
+        objects.map((o, i) => {
           const pos = ROOM_OBJECT_POSITIONS[o.id];
           const done = o.examined;
           return (
@@ -144,15 +135,13 @@ interface ObjectSceneProps {
   onBack: () => void;
 }
 
-/** 사물 하나를 가까이 본 화면 (Figma 2-02, 2-03, 2-04, 2-06) */
 function ObjectScene({ object, cluesFound, pending, feedback, onBack }: ObjectSceneProps) {
   const result = object.result;
   const clue = result?.kind === 'clue' ? TOKENS[result.token] : null;
   return (
     <GameScene bg={OBJECT_LABELS[object.id].scene}>
       <SceneSpacer />
-      {object.id === 'chest' && <SpeechBubble title={EMPTY_OBJECT_TITLES.chest}>B팀 친구가 편지를 복원하면 세 자리 비밀번호를 알려 줄 거예요.</SpeechBubble>}
-      {object.id !== 'chest' && !result && <SpeechBubble title={pending ? '살펴보는 중…' : '다시 눌러 주세요'} />}
+      {!result && <SpeechBubble title={pending ? '살펴보는 중…' : '다시 눌러 주세요'} />}
       {result?.kind === 'none' && <SpeechBubble title={EMPTY_OBJECT_TITLES[object.id]}>다른 물건을 조사해 보세요.</SpeechBubble>}
       {clue && (
         <Card center gap="small">

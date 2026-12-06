@@ -1,4 +1,3 @@
-// 말풍선 안내 (Figma UI/말풍선 안내): 둥근 제목 + 내용, 위쪽 말꼬리.
 import type { ReactNode } from 'react';
 import styles from './SpeechBubble.module.css';
 

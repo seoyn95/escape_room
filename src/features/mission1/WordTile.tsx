@@ -1,5 +1,3 @@
-// 단어 카드 (Figma UI/단어 카드): 한자 + 병음. 그림은 넣지 않는다 (명세 6.4절, v1.1).
-// 상태: 기본, 선택됨(점선, 순서 번호), 힌트 장소(하늘색), 힌트 할 일(주황색).
 import type { TokenId } from '../../../shared/types';
 import { TOKENS } from '../../../shared/vocabulary';
 import styles from './WordTile.module.css';

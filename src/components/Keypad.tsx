@@ -1,5 +1,3 @@
-// 세 자리 비밀번호 입력 (Figma UI/키패드). 입력 칸 + 1~9, 지움, 0, 확인. 확인 키가 제출 버튼이다.
-// 입력 칸을 직접 눌러 기기 키보드로 넣어도 되고, 아래 키로 넣어도 된다.
 import styles from './Keypad.module.css';
 
 interface KeypadProps {

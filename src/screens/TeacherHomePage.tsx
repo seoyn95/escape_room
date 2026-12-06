@@ -1,4 +1,3 @@
-// /teacher  교사 첫 화면: 로그인(T-01) → 새 수업 만들기와 최근 수업(T-02).
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '../components/Button';

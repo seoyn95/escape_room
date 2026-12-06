@@ -1,5 +1,3 @@
-// 모둠 상세 (Figma T-06): 모둠 요약과 조작, A팀/B팀 상태, 진행 이력, 정답표.
-// 정답이 보이므로 이 화면은 프로젝터에 띄우지 않는다.
 import { MISSION_IDS } from '../../../shared/constants';
 import type { MissionId, Role, SessionStatus } from '../../../shared/types';
 import type { TeacherRoomView } from '../../../shared/views';
