@@ -1,0 +1,8 @@
+.toast {
+  position: fixed;
+  top: 112px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(calc(100% - 32px), 448px);
+  z-index: 40;
+}

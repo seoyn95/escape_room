@@ -1,0 +1,41 @@
+.strong {
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.muted {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.chest {
+  width: 190px;
+  height: 190px;
+  border-radius: 30px;
+  object-fit: cover;
+}
+
+.picture {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+}
+
+.keys {
+  display: flex;
+  gap: 14px;
+}
+
+.hop {
+  width: 76px;
+  height: 76px;
+  animation: hop 0.9s cubic-bezier(0.34, 1.4, 0.64, 1) both;
+}

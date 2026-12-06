@@ -1,0 +1,101 @@
+.hud {
+  position: sticky;
+  top: 10px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 12px 12px 18px;
+  min-height: 88px;
+  background: var(--color-cream);
+  border-radius: 26px;
+  box-shadow: var(--shadow-card);
+}
+
+.left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.group {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-moss);
+}
+
+.mission {
+  font-family: var(--font-title);
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--color-green);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.conn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-green);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6fa56a;
+}
+
+.dotOff {
+  background: #c9c2ae;
+}
+
+.dotWarn {
+  background: #e0a458;
+}
+
+.mid {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.time {
+  font-family: var(--font-title);
+  font-size: 26px;
+  line-height: 1.1;
+  color: var(--color-green);
+  font-variant-numeric: tabular-nums;
+}
+
+.warning {
+  color: var(--color-danger);
+}
+
+.pass {
+  width: 68px;
+  height: 48px;
+  border: none;
+  border-radius: 22px;
+  background: var(--color-pale);
+  color: var(--color-green);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.pass:active {
+  transform: scale(0.95);
+}
+
+.passDone {
+  background: var(--chip-gray-bg);
+  color: var(--color-muted);
+}

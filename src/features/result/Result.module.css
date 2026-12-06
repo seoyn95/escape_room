@@ -1,0 +1,46 @@
+.zh {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-green);
+  line-height: 1.2;
+}
+
+.sub {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.reviewHanzi {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.reviewPinyin {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-moss);
+}
+
+.foot {
+  text-align: center;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--color-green);
+}

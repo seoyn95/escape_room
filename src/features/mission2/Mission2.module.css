@@ -1,0 +1,158 @@
+/* 이동 기록 (B) */
+.scroll {
+  width: 100%;
+  max-width: 318px;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 22px;
+}
+
+.record {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recordItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--color-white);
+  border-radius: var(--radius-mid);
+  padding: 6px 12px;
+}
+
+.number {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--color-green);
+  color: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 17px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recordText {
+  display: flex;
+  flex-direction: column;
+}
+
+.recordHanzi {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.recordPinyin {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--color-moss);
+}
+
+/* 제어 장치 (A) */
+.screen {
+  list-style: none;
+  margin: 0;
+  padding: 10px;
+  border-radius: var(--radius-mid);
+  background: var(--color-panel);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.slot {
+  position: relative;
+  min-height: 66px;
+  border-radius: 14px;
+  background: var(--color-panel-slot);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slotFilled {
+  background: var(--color-cream);
+}
+
+.slotNumber {
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: #9db79a;
+}
+
+.slotFilled .slotNumber {
+  color: var(--color-moss);
+}
+
+.slotVerb {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-green);
+}
+
+.slotEmpty {
+  font-family: var(--font-title);
+  font-size: 26px;
+  color: #9db79a;
+}
+
+.verbs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.verb {
+  min-height: 104px;
+  border-radius: 24px;
+  border: 3px solid var(--color-green);
+  background: var(--color-white);
+  box-shadow: 0 5px 0 rgba(67, 92, 64, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.verb:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 rgba(67, 92, 64, 0.35);
+}
+
+.verb:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.verbHanzi {
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-green);
+}
+
+.verbPinyin {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--color-moss);
+}
+
+.tools {
+  display: flex;
+  gap: 10px;
+}

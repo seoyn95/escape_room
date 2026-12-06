@@ -1,0 +1,108 @@
+.radioPic {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+}
+
+.message {
+  background: var(--color-white);
+  border-radius: var(--radius-mid);
+  padding: 10px 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.messageHanzi {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.messagePinyin {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-moss);
+}
+
+.records {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.recordButton {
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.record {
+  background: var(--color-white);
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-mid);
+  padding: 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.recordSelected {
+  background: #f1f6ec;
+  border: 3px solid var(--color-green);
+}
+
+.recordHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.recordName {
+  flex: 1;
+  font-family: var(--font-title);
+  font-size: 19px;
+  color: var(--color-green);
+}
+
+.recordNo {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-wood);
+  font-variant-numeric: tabular-nums;
+}
+
+.radio {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid #c9c2ae;
+  background: var(--color-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-title);
+  font-size: 15px;
+  color: var(--color-white);
+}
+
+.radioOn {
+  background: var(--color-green);
+  border-color: var(--color-green);
+}
+
+.line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.lineLabel {
+  font-size: 12px;
+  color: var(--color-muted);
+}

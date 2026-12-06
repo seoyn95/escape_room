@@ -1,0 +1,500 @@
+/* ---------- 틀 ---------- */
+.page {
+  min-height: 100dvh;
+  background: var(--color-teacher-bg);
+}
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 36px;
+  background: var(--color-cream);
+  box-shadow: 0 4px 16px rgba(64, 51, 33, 0.12);
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  margin-right: 28px;
+}
+
+.logo strong {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--color-green);
+}
+
+.logo span {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+
+.headTitle {
+  flex: 1;
+  min-width: 220px;
+}
+
+.headTitle h1 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--color-green);
+}
+
+.headTitle p {
+  font-size: 13px;
+}
+
+.headRight {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.body {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 36px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* ---------- 요약 ---------- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+.stat {
+  background: var(--color-cream);
+  border-radius: 26px;
+  padding: 18px 24px;
+  box-shadow: 0 4px 16px rgba(64, 51, 33, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.statLabel {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-moss);
+}
+
+.statValue {
+  font-family: var(--font-title);
+  font-size: 40px;
+  line-height: 1.15;
+  color: var(--color-green);
+}
+
+.statNote {
+  font-size: 13px;
+  color: var(--color-muted);
+  line-height: 1.45;
+}
+
+.startCard {
+  justify-content: center;
+  gap: 10px;
+}
+
+/* ---------- 모둠 카드 ---------- */
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.group,
+.panel {
+  background: var(--color-cream);
+  border-radius: 26px;
+  padding: 20px 22px;
+  box-shadow: 0 4px 16px rgba(64, 51, 33, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 3px solid transparent;
+}
+
+.groupWarn {
+  border-color: #c8553d;
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.groupHead h2 {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--color-green);
+}
+
+.teams {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.team {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.keysRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.progress {
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.progressWarn {
+  color: #c8553d;
+}
+
+.errors {
+  font-size: 13px;
+  color: var(--color-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ---------- 표와 목록 ---------- */
+.panelTitle {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--color-green);
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.table th,
+.table td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+}
+
+.table thead th {
+  font-size: 13px;
+  color: var(--color-moss);
+}
+
+.muted {
+  font-size: 13px;
+  color: var(--color-muted);
+  line-height: 1.5;
+}
+
+.need {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 10px 14px;
+  border-radius: 16px;
+  border: none;
+  background: var(--color-white);
+  text-align: left;
+  font-size: 14px;
+  line-height: 1.45;
+  cursor: pointer;
+}
+
+/* ---------- 모둠 상세 ---------- */
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(320px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.detailMain {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.detailHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.detailName {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 34px;
+  color: var(--color-green);
+}
+
+.teamCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.teamTask {
+  font-weight: 700;
+}
+
+.history {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.historyItem {
+  background: var(--color-white);
+  border-radius: 18px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.historyItem strong {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 18px;
+  color: var(--color-green);
+}
+
+.answer {
+  background: var(--color-white);
+  border-radius: 16px;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.answerLabel {
+  font-size: 14px;
+  color: var(--color-moss);
+}
+
+.answerZh {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.reviewLine {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- QR ---------- */
+.qrPanel {
+  align-self: flex-start;
+  background: var(--color-cream);
+  border-radius: 26px;
+  padding: 16px;
+  box-shadow: 0 4px 16px rgba(64, 51, 33, 0.12);
+}
+
+.qr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-white);
+  border-radius: 20px;
+  padding: 10px;
+}
+
+.qr img {
+  max-width: 100%;
+  height: auto;
+}
+
+.url {
+  font-size: 15px;
+  font-weight: 700;
+  word-break: break-all;
+  text-align: center;
+}
+
+/* ---------- 로그인과 새 수업 ---------- */
+.login {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(360px, 620px) 1fr;
+  background: var(--color-teacher-bg);
+}
+
+.loginCard {
+  align-self: center;
+  justify-self: center;
+  width: min(460px, calc(100% - 32px));
+  background: var(--color-cream);
+  border-radius: 28px;
+  padding: 36px;
+  box-shadow: 0 8px 24px rgba(64, 51, 33, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.loginTitle {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 40px;
+  color: var(--color-green);
+}
+
+.loginArt {
+  background-size: cover;
+  background-position: center;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 14px;
+  align-self: stretch;
+}
+
+.field input {
+  min-height: 52px;
+  padding: 8px 16px;
+  border-radius: 16px;
+  border: 2px solid var(--color-line);
+  background: var(--color-white);
+  font: inherit;
+  font-size: 16px;
+}
+
+.createRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(320px, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.createForm {
+  gap: 20px;
+}
+
+.segment {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.segmentItem {
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 16px;
+  border: 2px solid var(--color-line);
+  background: var(--color-white);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-green);
+  cursor: pointer;
+}
+
+.segmentOn {
+  background: var(--color-pale);
+  border: 2.5px solid var(--color-green);
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sessionList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sessionList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.modalText {
+  font-weight: 700;
+  line-height: 1.55;
+}
+
+@media (max-width: 900px) {
+  .twoCols,
+  .detail,
+  .createRow,
+  .login {
+    grid-template-columns: 1fr;
+  }
+
+  .loginArt {
+    display: none;
+  }
+
+  .teamCards,
+  .history {
+    grid-template-columns: 1fr;
+  }
+}

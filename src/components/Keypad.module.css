@@ -1,0 +1,84 @@
+.keypad {
+  background: var(--color-cream);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.display {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 68px;
+  border-radius: var(--radius-mid);
+  background: var(--color-beige);
+  border: 2px solid #c9a57a;
+}
+
+.shown {
+  font-family: var(--font-title);
+  font-size: 36px;
+  color: var(--color-green);
+  white-space: pre;
+  pointer-events: none;
+}
+
+/* 실제 입력 칸은 보이지 않게 위에 겹쳐 두어 기기 키보드로도 입력할 수 있게 한다 */
+.input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  font-size: 16px;
+  width: 100%;
+  border: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.key {
+  height: 56px;
+  border-radius: 18px;
+  border: 2px solid var(--color-line);
+  background: var(--color-white);
+  font-family: var(--font-title);
+  font-size: 26px;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.key:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.key:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.word {
+  font-family: var(--font-ui);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.confirm {
+  background: var(--color-green);
+  border-color: var(--color-green);
+  color: var(--color-white);
+}
+
+.confirm:disabled {
+  opacity: 1;
+  background: var(--color-disabled);
+  border-color: var(--color-disabled);
+  color: var(--color-muted);
+}

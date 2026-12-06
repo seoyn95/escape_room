@@ -1,0 +1,76 @@
+.groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 8px;
+}
+
+.roles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.option {
+  min-height: 52px;
+  border-radius: 20px;
+  border: 2px solid var(--color-line);
+  background: var(--color-white);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--color-green);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+.option:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.option small {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-moss);
+}
+
+.option:disabled {
+  background: var(--chip-gray-bg);
+  color: var(--color-muted);
+  cursor: not-allowed;
+}
+
+.option:disabled small {
+  color: var(--color-muted);
+}
+
+.role {
+  min-height: 76px;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 26px;
+}
+
+.chosen {
+  background: var(--color-pale);
+  border: 3px solid var(--color-green);
+}
+
+.help {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-muted);
+}
+
+.small {
+  font-size: 14px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+}

@@ -1,0 +1,25 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  background: rgba(43, 36, 24, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.backdrop > section {
+  max-width: 400px;
+}
+
+.text {
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.muted {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-muted);
+}

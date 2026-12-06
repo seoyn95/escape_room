@@ -1,0 +1,43 @@
+.outer {
+  min-height: 100dvh;
+  background: var(--color-green-dark);
+}
+
+.scene {
+  position: relative;
+  max-width: var(--scene-max-width);
+  min-height: 100dvh;
+  margin: 0 auto;
+  background-color: var(--color-beige);
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  overflow: hidden;
+}
+
+.dim {
+  position: absolute;
+  inset: 0;
+  background: #2b2418;
+  pointer-events: none;
+}
+
+.content {
+  position: relative;
+  min-height: 100dvh;
+  padding: 14px var(--space-page) calc(20px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 4px;
+}

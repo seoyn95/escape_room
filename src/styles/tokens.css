@@ -1,0 +1,64 @@
+/* 색깔과 크기 기준값. Figma 최종 디자인 값 (명세 9.1절 v1.1). */
+:root {
+  --color-cream: #fff9ed;
+  --color-beige: #f7f0df;
+  --color-teacher-bg: #f4eedc;
+  --color-paper: #fbf1dc;
+  --color-paper-line: #e2cfa6;
+  --color-green: #435c40;
+  --color-green-dark: #2e4a2c;
+  --color-ink: #484d3c;
+  --color-moss: #82956e;
+  --color-pale: #e3e8d6;
+  --color-muted: #8e8c7c;
+  --color-line: #e6dcc4;
+  --color-disabled: #dcd6c4;
+  --color-danger: #b5533c;
+  --color-panel: #2f4a33;
+  --color-panel-slot: #3e5c42;
+  --color-wood: #8a6440;
+  --color-wood-light: #f3e6d3;
+  --color-key: #c99a3b;
+  --color-white: #ffffff;
+  --color-place-hint: #cfe8fa;
+  --color-action-hint: #ffd9a6;
+
+  /* 칩과 알림 색 */
+  --chip-green-bg: #e3e8d6;
+  --chip-green-fg: #435c40;
+  --chip-beige-bg: #f7f0df;
+  --chip-beige-fg: #484d3c;
+  --chip-gray-bg: #ece8dc;
+  --chip-gray-fg: #8e8c7c;
+  --chip-orange-bg: #ffe6c7;
+  --chip-orange-fg: #9a5a1e;
+  --chip-red-bg: #f6dad2;
+  --chip-red-fg: #9e3b2a;
+  --alert-error-bg: #fbe3dc;
+  --alert-error-icon: #e07a5f;
+  --alert-success-bg: #e3f1dc;
+  --alert-success-fg: #2e693c;
+  --alert-success-icon: #6fa56a;
+
+  --shadow-card: 0 4px 14px rgba(64, 51, 33, 0.16);
+  --shadow-press: 0 4px 0 rgba(46, 64, 43, 0.28);
+
+  --radius-card: 28px;
+  --radius-mid: 20px;
+  --radius-small: 16px;
+  --touch-min: 44px;
+  --button-main: 56px;
+  --button-small: 40px;
+  --scene-max-width: 480px;
+  --space-page: 16px;
+
+  --font-title: 'Jua', 'Noto Sans KR', system-ui, sans-serif;
+  --font-ui: 'Noto Sans KR', system-ui, -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-zh: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+}
+
+@media (max-width: 340px) {
+  :root {
+    --space-page: 12px;
+  }
+}

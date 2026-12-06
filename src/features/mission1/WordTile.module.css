@@ -1,0 +1,81 @@
+.tile {
+  position: relative;
+  min-height: 86px;
+  padding: 10px 8px;
+  border-radius: 22px;
+  border: 2px solid var(--color-line);
+  background: var(--color-cream);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.tile:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.tile:disabled {
+  cursor: default;
+}
+
+.selected {
+  background: var(--color-beige);
+  border: 2px dashed var(--color-moss);
+  box-shadow: none;
+}
+
+.selected .hanzi,
+.selected .pinyin {
+  opacity: 0.35;
+}
+
+.hanzi {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.pinyin {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-muted);
+}
+
+.order {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--color-green);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 힌트를 연 뒤에만 쓰는 색 */
+.place {
+  background: var(--color-place-hint);
+  border-color: #9cc7e8;
+}
+
+.action {
+  background: var(--color-action-hint);
+  border-color: #e9b877;
+}
+
+.hintLabel {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-ink);
+}

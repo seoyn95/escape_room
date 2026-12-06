@@ -1,0 +1,16 @@
+.keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.dim {
+  opacity: 0.28;
+  filter: grayscale(0.6);
+}
+
+.count {
+  margin-left: 2px;
+  font-weight: 700;
+  color: var(--color-ink);
+}
